@@ -356,11 +356,48 @@ function TimeInput({ value, onChange }: { value: string; onChange: (v: string) =
         {value}
       </button>
       <Modal open={open} title="选择时间" onClose={() => setOpen(false)}>
-        <TimeWheel value={draft} onChange={setDraft} />
-        <Button variant="primary" className="mt-3 w-full" onClick={() => { onChange(draft); setOpen(false) }}>
+        <div className="flex justify-center">
+          <div className="w-44">
+            <TimeWheel value={draft} onChange={setDraft} />
+          </div>
+        </div>
+        <Button
+          variant="primary"
+          className="mt-4 w-full py-3"
+          onClick={() => {
+            onChange(draft)
+            setOpen(false)
+          }}
+        >
           确定
         </Button>
       </Modal>
     </>
   )
+}
+
+function NumberInput({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+  return (
+    <input
+      type="number"
+      value={value}
+      min={0}
+      max={30}
+      onChange={(e) => onChange(Math.max(0, Math.min(30, Number(e.target.value) || 0)))}
+      className="w-16 rounded-md border border-neutral-200 px-2 py-1 text-[13px] tabular-nums"
+    />
+  )
+}
+
+function Status({ ok, text }: { ok: boolean; text: string }) {
+  return (
+    <span className={`text-[12px] ${ok ? 'text-emerald-600' : 'text-amber-600'}`}>{text}</span>
+  )
+}
+
+function statusText(v?: string): string {
+  if (v === 'granted') return '已开启'
+  if (v === 'denied') return '已拒绝'
+  if (v === 'unsupported') return '不支持'
+  return '未开启'
 }
