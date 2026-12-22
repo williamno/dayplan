@@ -138,7 +138,8 @@ export function App() {
           onDone={() => {
             localStorage.setItem(ONBOARD_KEY, '1')
             setNeedOnboard(false)
-            setRefreshKey((k) => k + 1)
+            // 首次授权通知后立即补排程，不要求用户退出再重新打开 App。
+            void bootstrap().then(() => setRefreshKey((k) => k + 1))
           }}
         />
       )}
