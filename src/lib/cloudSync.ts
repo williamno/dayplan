@@ -178,3 +178,26 @@ export async function refreshFromCloud(): Promise<{ changed: boolean; version: n
   markReady(remote.version)
   return { changed: true, version: remote.version }
 }
+
+export async function attachCloudRealtime(onUpdated: () => void): Promise<() => void> {
+  const supabase = getSupabase()
+  if (!supabase) return () => undefined
+  const { data } = await supabase.auth.getUser()
+  const userId = data.user?.id
+  if (!userId) return () => undefined
+  const channel = supabase.channel('dayplan-private-sync')
+    .on('postgres_changes', {
+      event: '*',
+      schema: 'public',
+      table: 'dayplan_snapshots',
+      filter: `user_id=eq.${userId}`,
+    }, () => {
+      void refreshFromCloud().then((result) => {
+        if (result.changed) onUpdated()
+      }).catch((error) => {
+        window.dispatchEvent(new CustomEvent('dayplan:sync-error', { detail: { message: error instanceof Error ? error.message : String(error) } }))
+      })
+    })
+    .subscribe()
+  return () => { void supabase.removeChannel(channel) }
+}
