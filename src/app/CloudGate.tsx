@@ -18,7 +18,7 @@ export function CloudGate({ children }: Props) {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [choice, setChoice] = useState<Extract<BootstrapResult, { status: 'choose-source' }> | null>(null)
-  const [ready, setReady] = useState(false)
+  const [ready, setReady] = useState(false)\n  const [liveConflict, setLiveConflict] = useState<CloudRow | null>(null)
 
   useEffect(() => {
     const supabase = getSupabase()
@@ -49,6 +49,16 @@ export function CloudGate({ children }: Props) {
     }).finally(() => { if (active) setBusy(false) })
     return () => { active = false }
   }, [session])
+
+
+  useEffect(() => {
+    if (!session || !ready) return
+    const onConflict = () => {
+      void getCloudSnapshot().then((row) => { if (row) setLiveConflict(row) })
+    }
+    window.addEventListener('dayplan:sync-conflict', onConflict)
+    return () => window.removeEventListener('dayplan:sync-conflict', onConflict)
+  }, [session, ready])
 
   const signIn = async (event: FormEvent) => {
     event.preventDefault()
@@ -116,8 +126,36 @@ export function CloudGate({ children }: Props) {
   }
 
   if (!ready) return <Screen title="同步尚未完成" detail={message || '请检查网络连接和 Supabase 配置后重试。'} />
-  return <>{children}</>
+
+  return (
+    <>
+      {children}
+      {liveConflict && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 px-4">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
+            <h2 className="text-lg font-semibold text-neutral-900">两台设备的数据有冲突</h2>
+            <p className="mt-2 text-sm leading-6 text-neutral-600">另一台设备已经更新了云端计划，而本机也有尚未同步的修改。为防止丢失，请选择保留哪一份。</p>
+            <p className="mt-2 text-xs text-neutral-400">云端版本：{liveConflict.version}</p>
+            <button className="mt-4 w-full rounded-lg bg-indigo-600 py-3 text-sm font-medium text-white" onClick={() => void (async () => {
+              setBusy(true); setMessage('')
+              try { await chooseCloudAsSource(liveConflict); window.location.reload() }
+              catch (e) { setMessage(e instanceof Error ? e.message : String(e)) }
+              finally { setBusy(false) }
+            })()}>使用云端版本（覆盖本机未同步修改）</button>
+            <button className="mt-2 w-full rounded-lg border border-neutral-200 py-3 text-sm font-medium text-neutral-700" onClick={() => void (async () => {
+              setBusy(true); setMessage('')
+              try { await chooseLocalAsSource(liveConflict.version); setLiveConflict(null) }
+              catch (e) { setMessage(e instanceof Error ? e.message : String(e)) }
+              finally { setBusy(false) }
+            })()}>保留本机版本（覆盖云端）</button>
+            {message && <p className="mt-3 text-xs text-red-600">{message}</p>}
+          </div>
+        </div>
+      )}
+    </>
+  )
 }
+
 
 function Screen({ title, detail }: { title: string; detail: string }) {
   return <div className="flex min-h-screen items-center justify-center bg-neutral-100 px-6 text-center"><div><div className="text-lg font-semibold text-neutral-800">{title}</div><div className="mt-2 text-sm text-neutral-500">{detail}</div></div></div>
