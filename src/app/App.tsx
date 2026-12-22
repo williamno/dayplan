@@ -5,12 +5,12 @@ import { PlanPage } from './pages/Plan'
 import { LogPage } from './pages/Log'
 import { SettingsPage } from './pages/Settings'
 import { Onboarding } from './pages/Onboarding'
-import { isNative } from '../features/notify/permission'
+import { isNative } from '../features/notify/permission'\nimport { CloudGate } from './CloudGate'\nimport { attachCloudSyncListeners, attachCloudRealtime, refreshFromCloud } from '../lib/cloudSync'
 
 type Tab = 'today' | 'calendar' | 'plan' | 'log' | 'settings'
 const ONBOARD_KEY = 'dayplan.onboarded'
 
-export function App() {
+function AppContent() {
   const [tab, setTab] = useState<Tab>('today')
   const [jumpDate, setJumpDate] = useState<{ date: string; n: number } | undefined>()
   const [refreshKey, setRefreshKey] = useState(0)
@@ -146,3 +146,4 @@ export function App() {
     </div>
   )
 }
+\nexport function App() {\n  return <CloudGate><AppContent /></CloudGate>\n}\n
