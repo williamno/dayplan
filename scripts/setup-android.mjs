@@ -6,9 +6,14 @@
  * 这样仓库里不必提交 android/ 目录，CI 也能每次从零构建。
  */
 import { execSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { dirname, join } from 'node:path'
 
 const MANIFEST = 'android/app/src/main/AndroidManifest.xml'
+// 固定调试签名：Gradle 默认从 ~/.android/debug.keystore 取签名，
+// 换掉它以后每次构建签名一致，手机可以直接覆盖升级，不用先卸载。
+const FIXED_KEYSTORE = 'keystore/debug.keystore'
 
 const PERMISSIONS = [
   ['android.permission.POST_NOTIFICATIONS', 'Android 13+ 通知权限'],
@@ -22,6 +27,13 @@ const PERMISSIONS = [
 if (!existsSync('android')) {
   console.log('未找到 android 目录，执行 cap add android…')
   execSync('npx cap add android', { stdio: 'inherit' })
+}
+
+if (existsSync(FIXED_KEYSTORE)) {
+  const target = join(homedir(), '.android', 'debug.keystore')
+  mkdirSync(dirname(target), { recursive: true })
+  copyFileSync(FIXED_KEYSTORE, target)
+  console.log('已启用固定调试签名')
 }
 
 let manifest = readFileSync(MANIFEST, 'utf8')

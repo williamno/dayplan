@@ -11,3 +11,4 @@ android/app/src/main/assets/public/
 .idea/
 *.apk
 *.keystore
+!keystore/debug.keystore
