@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -49,3 +52,13 @@ jobs:
           name: dayplan-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+
+      # 手机端直接点链接下载安装包，不用登录、不用解压
+      - name: Publish APK to latest release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: 日序 最新开发版
+          body: 每次推送到 main 自动覆盖更新，直接点下面的 .apk 安装。
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          overwrite_files: true
