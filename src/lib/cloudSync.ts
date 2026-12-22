@@ -203,3 +203,7 @@ export async function attachCloudRealtime(onUpdated: () => void): Promise<() => 
     .subscribe()
   return () => { void supabase.removeChannel(channel) }
 }
+
+export async function getCloudSnapshot(): Promise<CloudRow | null> {
+  return readRemote()
+}
