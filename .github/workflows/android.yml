@@ -57,6 +57,17 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
 
+      - name: Publish Android test APK
+        if: startsWith(github.ref, 'refs/heads/codex/')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-test
+          name: 日序 Android 测试版
+          body: codex/android-apk-stabilization 分支自动构建的测试包，非正式稳定版。
+          prerelease: true
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          overwrite_files: true
+
       # 只有 main 分支允许更新正式下载入口；开发分支仅产出构建附件。
       - name: Publish APK to latest release
         if: github.ref == 'refs/heads/main'
