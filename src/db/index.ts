@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import { addDaysStr } from '../lib/time'
+import { isApplyingCloudSnapshot } from '../lib/syncGuard'
 import type {
   Block,
   DayLog,
