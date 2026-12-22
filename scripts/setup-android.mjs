@@ -2,17 +2,17 @@
  * 幂等地准备 Android 工程：
  * 1. 没有 android/ 就执行 cap add android
  * 2. 把「到点必须准」需要的权限补进 AndroidManifest.xml（已存在则跳过）
+ * 3. 指定固定调试签名，保证每次构建签名一致，手机可覆盖升级
  *
  * 这样仓库里不必提交 android/ 目录，CI 也能每次从零构建。
  */
 import { execSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 const MANIFEST = 'android/app/src/main/AndroidManifest.xml'
-// 固定调试签名：Gradle 默认从 ~/.android/debug.keystore 取签名，
-// 换掉它以后每次构建签名一致，手机可以直接覆盖升级，不用先卸载。
+const GRADLE = 'android/app/build.gradle'
+// 固定调试签名：不指定的话 Gradle 每次用临时生成的 debug key，
+// 签名一变手机就装不上，必须先卸载。
 const FIXED_KEYSTORE = 'keystore/debug.keystore'
 
 const PERMISSIONS = [
@@ -30,10 +30,26 @@ if (!existsSync('android')) {
 }
 
 if (existsSync(FIXED_KEYSTORE)) {
-  const target = join(homedir(), '.android', 'debug.keystore')
-  mkdirSync(dirname(target), { recursive: true })
-  copyFileSync(FIXED_KEYSTORE, target)
-  console.log('已启用固定调试签名')
+  let gradle = readFileSync(GRADLE, 'utf8')
+  if (!gradle.includes('signingConfigs')) {
+    gradle = gradle.replace(
+      /(\n\s*buildTypes\s*\{)/,
+      `
+    signingConfigs {
+        debug {
+            storeFile file('../../${FIXED_KEYSTORE}')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+$1`,
+    )
+    writeFileSync(GRADLE, gradle)
+    console.log('已写入固定调试签名配置')
+  } else {
+    console.log('签名配置已存在，跳过')
+  }
 }
 
 let manifest = readFileSync(MANIFEST, 'utf8')
