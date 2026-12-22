@@ -85,3 +85,16 @@ export async function getBlocksMap(planId: string): Promise<Map<string, Block>> 
 export async function getOccurrencesAround(date: string): Promise<Occurrence[]> {
   return db.occurrences.where('date').anyOf([addDaysStr(date, -1), date]).toArray()
 }
+
+
+// Any local mutation queues a debounced cloud snapshot sync. Notification rows remain device-local.
+function notifyCloudOfLocalChange() {
+  if (isApplyingCloudSnapshot() || typeof window === 'undefined') return
+  window.dispatchEvent(new Event('dayplan:local-change'))
+}
+
+for (const table of [db.plans, db.blocks, db.occurrences, db.logs, db.settings]) {
+  table.hook('creating', notifyCloudOfLocalChange)
+  table.hook('updating', notifyCloudOfLocalChange)
+  table.hook('deleting', notifyCloudOfLocalChange)
+}
