@@ -6,6 +6,7 @@ import { LogPage } from './pages/Log'
 import { SettingsPage } from './pages/Settings'
 import { Onboarding } from './pages/Onboarding'
 import { isNative } from '../features/notify/permission'
+import { isCloudConfigured } from '../lib/supabase'
 import { CloudGate } from './CloudGate'
 import { attachCloudSyncListeners, attachCloudRealtime, refreshFromCloud } from '../lib/cloudSync'
 
@@ -29,7 +30,7 @@ function AppContent() {
     const { checkPlanSource } = await import('../features/plan/autoUpdate')
     try {
       const settings = await getSettings()
-      if (settings.planAutoUpdate && settings.planSourceUrl) {
+      if (!isCloudConfigured() && settings.planAutoUpdate && settings.planSourceUrl) {
         await checkPlanSource()
       }
       await ensureExpanded()
@@ -42,6 +43,24 @@ function AppContent() {
 
   useEffect(() => {
     void bootstrap().then(() => setReady(true))
+  }, [])
+
+
+  useEffect(() => {
+    const detachLocal = attachCloudSyncListeners()
+    let detachRealtime: () => void = () => {}
+    void attachCloudRealtime(() => setRefreshKey((k) => k + 1)).then((detach) => { detachRealtime = detach })
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        void refreshFromCloud().then((result) => { if (result.changed) setRefreshKey((k) => k + 1) })
+      }
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      detachLocal()
+      detachRealtime()
+      document.removeEventListener('visibilitychange', onVisible)
+    }
   }, [])
 
   useEffect(() => {
