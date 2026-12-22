@@ -5,7 +5,9 @@ import {
   chooseCloudAsSource,
   chooseLocalAsSource,
   initializeCloudSync,
+  getCloudSnapshot,
   type BootstrapResult,
+  type CloudRow,
 } from '../lib/cloudSync'
 
 type Props = { children: ReactNode }
@@ -18,7 +20,8 @@ export function CloudGate({ children }: Props) {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [choice, setChoice] = useState<Extract<BootstrapResult, { status: 'choose-source' }> | null>(null)
-  const [ready, setReady] = useState(false)\n  const [liveConflict, setLiveConflict] = useState<CloudRow | null>(null)
+  const [ready, setReady] = useState(false)
+  const [liveConflict, setLiveConflict] = useState<CloudRow | null>(null)
 
   useEffect(() => {
     const supabase = getSupabase()
