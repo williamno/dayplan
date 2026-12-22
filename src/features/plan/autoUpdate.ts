@@ -30,16 +30,20 @@ export async function checkPlanSource(): Promise<UpdateResult> {
     }
 
     const active = await getActivePlan()
-    if (active && plan.meta.version <= active.version) {
+    // 同名视为同一份计划的迭代，走合并；换了名字说明是另一份计划，整份启用
+    const samePlan = !!active && active.name === plan.meta.name
+    if (active && samePlan && plan.meta.version <= active.version) {
       await saveSettings({ lastPlanCheckAt: Date.now(), lastPlanMessage: `已是最新 v${active.version}` })
       return { status: 'up-to-date', message: `已是最新 v${active.version}` }
     }
 
-    const preview = await previewImport(text, 'merge')
+    const preview = await previewImport(text, samePlan ? 'merge' : 'new')
     if (preview.blocked) throw new Error('远端计划校验未通过')
     const result = await commitImport(preview)
 
-    const message = `已更新到 v${plan.meta.version}，重建 ${result.expanded} 条日程`
+    const message = samePlan
+      ? `已更新到 v${plan.meta.version}，重建 ${result.expanded} 条日程`
+      : `已切换到新计划「${plan.meta.name}」，重建 ${result.expanded} 条日程`
     await saveSettings({ lastPlanCheckAt: Date.now(), lastPlanMessage: message })
     return { status: 'updated', message }
   } catch (e) {

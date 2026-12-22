@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react'
 import { TodayPage } from './pages/Today'
+import { CalendarPage } from './pages/Calendar'
 import { PlanPage } from './pages/Plan'
 import { LogPage } from './pages/Log'
 import { SettingsPage } from './pages/Settings'
 import { Onboarding } from './pages/Onboarding'
 import { isNative } from '../features/notify/permission'
 
-type Tab = 'today' | 'plan' | 'log' | 'settings'
+type Tab = 'today' | 'calendar' | 'plan' | 'log' | 'settings'
 const ONBOARD_KEY = 'dayplan.onboarded'
 
 export function App() {
   const [tab, setTab] = useState<Tab>('today')
+  const [jumpDate, setJumpDate] = useState<{ date: string; n: number } | undefined>()
   const [refreshKey, setRefreshKey] = useState(0)
   const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
@@ -76,6 +78,7 @@ export function App() {
 
   const tabs: { key: Tab; label: string }[] = [
     { key: 'today', label: '今日' },
+    { key: 'calendar', label: '日历' },
     { key: 'plan', label: '计划' },
     { key: 'log', label: '记录' },
     { key: 'settings', label: '设置' },
@@ -90,7 +93,18 @@ export function App() {
           </div>
         ) : (
           <>
-            {tab === 'today' && <TodayPage refreshKey={refreshKey} onChanged={onChanged} />}
+            {tab === 'today' && (
+              <TodayPage refreshKey={refreshKey} onChanged={onChanged} jumpDate={jumpDate} />
+            )}
+            {tab === 'calendar' && (
+              <CalendarPage
+                refreshKey={refreshKey}
+                onOpenDay={(d) => {
+                  setJumpDate({ date: d, n: Date.now() })
+                  setTab('today')
+                }}
+              />
+            )}
             {tab === 'plan' && <PlanPage refreshKey={refreshKey} onChanged={onChanged} />}
             {tab === 'log' && <LogPage refreshKey={refreshKey} />}
             {tab === 'settings' && <SettingsPage refreshKey={refreshKey} onChanged={onChanged} />}

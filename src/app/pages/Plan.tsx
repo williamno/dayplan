@@ -228,7 +228,7 @@ export function PlanPage({ refreshKey, onChanged }: { refreshKey: number; onChan
                 })()
               }
             >
-              载入示例
+              载入内置计划
             </Button>
             <Button
               onClick={() =>

@@ -1,160 +1,3373 @@
 {
   "plan": {
-    "name": "30天作息重启",
+    "name": "策画家双账号90天执行",
     "version": 1,
-    "start": "2026-12-22",
-    "days": 30
+    "start": "2027-01-01",
+    "days": 90
   },
   "blocks": [
     {
-      "id": "wake",
-      "taskType": "recurring",
+      "id": "d0101_1",
+      "taskType": "dated",
       "mode": "fixed",
-      "title": "起床洗漱",
-      "scene": "rest",
-      "protection": "normal",
-      "weekdays": [1, 2, 3, 4, 5, 6, 7],
-      "start": "07:00",
-      "duration": 30,
-      "remind": { "before": 0, "atStart": true, "snooze": 5 },
-      "checklist": ["拉开窗帘", "喝一杯水"]
-    },
-    {
-      "id": "deep_work",
-      "taskType": "recurring",
-      "mode": "fixed",
-      "title": "深度工作",
+      "title": "启动准备",
       "scene": "work",
       "protection": "normal",
-      "weekdays": [1, 2, 3, 4, 5],
-      "start": "09:00",
-      "duration": 90,
-      "remind": { "before": 5, "atStart": true, "snooze": 10 },
-      "checklist": ["关掉微信", "只做一件事"]
-    },
-    {
-      "id": "standup",
-      "taskType": "recurring",
-      "mode": "fixed",
-      "title": "同步与收件箱",
-      "scene": "work",
-      "protection": "normal",
-      "weekdays": [1, 2, 3, 4, 5],
-      "start": "10:45",
-      "duration": 20,
-      "remind": { "before": 0, "atStart": true, "snooze": 5 }
-    },
-    {
-      "id": "lunch",
-      "taskType": "recurring",
-      "mode": "fixed",
-      "title": "午餐与散步",
-      "scene": "rest",
-      "protection": "protected",
-      "weekdays": [1, 2, 3, 4, 5, 6, 7],
-      "start": "12:00",
+      "date": "2027-01-01",
+      "start": "10:00",
       "duration": 60,
-      "remind": { "before": 5, "atStart": true }
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "确认两号简介及预约入口",
+        "各选1个已授权案例录两段原声",
+        "日历锁定首周三个线下窗口"
+      ]
     },
     {
-      "id": "exercise",
-      "taskType": "recurring",
-      "mode": "flexible",
-      "title": "运动",
-      "scene": "self",
-      "protection": "normal",
-      "weekdays": [1, 2, 3, 4, 5, 6, 7],
-      "window": { "from": "07:30", "to": "08:55" },
-      "duration": 40,
-      "timesPerDay": 1,
-      "priority": 1
-    },
-    {
-      "id": "reading",
-      "taskType": "recurring",
-      "mode": "flexible",
-      "title": "阅读",
-      "scene": "self",
-      "protection": "normal",
-      "weekdays": [1, 2, 3, 4, 5, 6, 7],
-      "window": { "from": "14:00", "to": "18:30" },
-      "duration": 30,
-      "timesPerDay": 1,
-      "priority": 2
-    },
-    {
-      "id": "family",
-      "taskType": "recurring",
+      "id": "d0102_1",
+      "taskType": "dated",
       "mode": "fixed",
-      "title": "陪家人",
+      "title": "家庭时间",
       "scene": "family",
       "protection": "protected",
-      "weekdays": [1, 2, 3, 4, 5, 6, 7],
-      "start": "19:30",
-      "duration": 90,
-      "remind": { "before": 5, "atStart": true, "snooze": 30 }
-    },
-    {
-      "id": "review",
-      "taskType": "recurring",
-      "mode": "fixed",
-      "title": "当日复盘",
-      "scene": "self",
-      "protection": "normal",
-      "weekdays": [1, 2, 3, 4, 5, 6, 7],
-      "start": "22:00",
-      "duration": 20,
-      "remind": { "before": 5, "atStart": true }
-    },
-    {
-      "id": "d0_kickoff",
-      "taskType": "dated",
-      "mode": "fixed",
-      "title": "目标拆解",
-      "scene": "work",
-      "protection": "normal",
-      "date": "2026-12-22",
-      "start": "15:00",
-      "duration": 60,
-      "remind": { "before": 10, "atStart": true },
-      "checklist": ["写下 3 个可衡量结果"]
-    },
-    {
-      "id": "d2_crm",
-      "taskType": "dated",
-      "mode": "fixed",
-      "title": "CRM 需求梳理",
-      "scene": "work",
-      "protection": "normal",
-      "date": "2026-12-24",
-      "start": "15:00",
-      "duration": 120,
-      "remind": { "before": 10, "atStart": true }
-    },
-    {
-      "id": "d4_draft",
-      "taskType": "dated",
-      "mode": "flexible",
-      "title": "方案初稿",
-      "scene": "work",
-      "protection": "normal",
-      "date": "2026-12-26",
-      "window": { "from": "14:00", "to": "18:30" },
-      "duration": 90,
-      "timesPerDay": 1,
-      "priority": 1
-    },
-    {
-      "id": "d11_retro",
-      "taskType": "dated",
-      "mode": "fixed",
-      "title": "第一周复盘",
-      "scene": "self",
-      "protection": "normal",
       "date": "2027-01-02",
-      "start": "21:30",
-      "duration": 30,
-      "remind": { "before": 10, "atStart": true }
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "花10分钟收藏两张自有展厅照片",
+        "今天不用发布"
+      ]
+    },
+    {
+      "id": "d0103_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-01-03",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "把周一选题放进备忘录",
+        "保留完整休息日"
+      ]
+    },
+    {
+      "id": "d0104_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-04",
+      "start": "09:00",
+      "duration": 90,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "家居选题「父母常用物品放哪层」",
+        "列一个具体家庭场景",
+        "写三句话脚本"
+      ]
+    },
+    {
+      "id": "d0104_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-04",
+      "start": "10:40",
+      "duration": 80,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "商业选题「45㎡展厅入口看得见什么」",
+        "列现场能看见的事实",
+        "标出还缺的一项数据"
+      ]
+    },
+    {
+      "id": "d0104_3",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "经营会与异常清单",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-04",
+      "start": "14:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "核对回款、交付风险、负责人",
+        "更新项目异常清单"
+      ]
+    },
+    {
+      "id": "d0105_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号拍摄与发布",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-05",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "本周选题「父母常用物品放哪层」",
+        "拍全景、近景、使用动作",
+        "录60秒原声让AI出字幕",
+        "发布并登记户型、时间、来源"
+      ]
+    },
+    {
+      "id": "d0105_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业素材与业主回复",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-05",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "备好「45㎡展厅入口看得见什么」案例照片",
+        "回复业主并约看图时段"
+      ]
+    },
+    {
+      "id": "d0106_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术指导",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-06",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇总图纸疑点、变更、现场尺寸",
+        "逐项定责任和复核日",
+        "顺手留一段脱敏素材"
+      ]
+    },
+    {
+      "id": "d0106_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号发第一条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-06",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "用案例讲「45㎡展厅入口看得见什么」",
+        "开头、结论、预约入口分别写"
+      ]
+    },
+    {
+      "id": "d0107_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号答疑第二条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-07",
+      "start": "09:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "针对「父母常用物品放哪层」做一条选择题",
+        "讲清哪类家庭适用"
+      ]
+    },
+    {
+      "id": "d0107_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "考察或已约诊断",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-07",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "考察商业空间或到场诊断",
+        "记一个能支持或推翻判断的观察"
+      ]
+    },
+    {
+      "id": "d0108_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术汇报与例外",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-08",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇报本周偏差、待签认、下周节点",
+        "只决定例外"
+      ]
+    },
+    {
+      "id": "d0108_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号第2条与数据",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-08",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "「45㎡展厅入口看得见什么」第2条，讲一个备选方案",
+        "核对两号咨询/预约/成交/耗时",
+        "写下周一个改动"
+      ]
+    },
+    {
+      "id": "d0109_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家庭时间",
+      "scene": "family",
+      "protection": "protected",
+      "date": "2027-01-09",
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "有约定的到店由当班同事接待",
+        "必须本人出席则等时调休"
+      ]
+    },
+    {
+      "id": "d0110_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-01-10",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "保留完整休息日",
+        "预约消息下个工作日回复"
+      ]
+    },
+    {
+      "id": "d0111_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-11",
+      "start": "09:00",
+      "duration": 90,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "家居选题「精装房最值得补哪组柜」",
+        "列一个具体家庭场景",
+        "写三句话脚本"
+      ]
+    },
+    {
+      "id": "d0111_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-11",
+      "start": "10:40",
+      "duration": 80,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "商业选题「门店午市和晚市是不是同一批客人」",
+        "列现场能看见的事实",
+        "标出还缺的一项数据"
+      ]
+    },
+    {
+      "id": "d0111_3",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "经营会与异常清单",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-11",
+      "start": "14:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "核对回款、交付风险、负责人",
+        "更新项目异常清单"
+      ]
+    },
+    {
+      "id": "d0112_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号拍摄与发布",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-12",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "本周选题「精装房最值得补哪组柜」",
+        "拍全景、近景、使用动作",
+        "录60秒原声让AI出字幕",
+        "发布并登记户型、时间、来源"
+      ]
+    },
+    {
+      "id": "d0112_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业素材与业主回复",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-12",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "备好「门店午市和晚市是不是同一批客人」案例照片",
+        "回复业主并约看图时段"
+      ]
+    },
+    {
+      "id": "d0113_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术指导",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-13",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇总图纸疑点、变更、现场尺寸",
+        "逐项定责任和复核日",
+        "顺手留一段脱敏素材"
+      ]
+    },
+    {
+      "id": "d0113_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号发第一条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-13",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "用案例讲「门店午市和晚市是不是同一批客人」",
+        "开头、结论、预约入口分别写"
+      ]
+    },
+    {
+      "id": "d0114_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号答疑第二条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-14",
+      "start": "09:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "针对「精装房最值得补哪组柜」做一条选择题",
+        "讲清哪类家庭适用"
+      ]
+    },
+    {
+      "id": "d0114_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "考察或已约诊断",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-14",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "考察商业空间或到场诊断",
+        "记一个能支持或推翻判断的观察"
+      ]
+    },
+    {
+      "id": "d0115_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术汇报与例外",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-15",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇报本周偏差、待签认、下周节点",
+        "只决定例外"
+      ]
+    },
+    {
+      "id": "d0115_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号第2条与数据",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-15",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "「门店午市和晚市是不是同一批客人」第2条，讲一个备选方案",
+        "核对两号咨询/预约/成交/耗时",
+        "写下周一个改动"
+      ]
+    },
+    {
+      "id": "d0116_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家庭时间",
+      "scene": "family",
+      "protection": "protected",
+      "date": "2027-01-16",
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "有约定的到店由当班同事接待",
+        "必须本人出席则等时调休"
+      ]
+    },
+    {
+      "id": "d0117_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-01-17",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "保留完整休息日",
+        "预约消息下个工作日回复"
+      ]
+    },
+    {
+      "id": "d0118_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-18",
+      "start": "09:00",
+      "duration": 90,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "家居选题「玄关换鞋与随手放物」",
+        "列一个具体家庭场景",
+        "写三句话脚本"
+      ]
+    },
+    {
+      "id": "d0118_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-18",
+      "start": "10:40",
+      "duration": 80,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "商业选题「一间空铺的门头能否被看见」",
+        "列现场能看见的事实",
+        "标出还缺的一项数据"
+      ]
+    },
+    {
+      "id": "d0118_3",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "经营会与异常清单",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-18",
+      "start": "14:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "核对回款、交付风险、负责人",
+        "更新项目异常清单"
+      ]
+    },
+    {
+      "id": "d0119_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号拍摄与发布",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-19",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "本周选题「玄关换鞋与随手放物」",
+        "拍全景、近景、使用动作",
+        "录60秒原声让AI出字幕",
+        "发布并登记户型、时间、来源"
+      ]
+    },
+    {
+      "id": "d0119_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业素材与业主回复",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-19",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "备好「一间空铺的门头能否被看见」案例照片",
+        "回复业主并约看图时段"
+      ]
+    },
+    {
+      "id": "d0120_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术指导",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-20",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇总图纸疑点、变更、现场尺寸",
+        "逐项定责任和复核日",
+        "顺手留一段脱敏素材"
+      ]
+    },
+    {
+      "id": "d0120_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号发第一条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-20",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "用案例讲「一间空铺的门头能否被看见」",
+        "开头、结论、预约入口分别写"
+      ]
+    },
+    {
+      "id": "d0121_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号答疑第二条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-21",
+      "start": "09:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "针对「玄关换鞋与随手放物」做一条选择题",
+        "讲清哪类家庭适用"
+      ]
+    },
+    {
+      "id": "d0121_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "考察或已约诊断",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-21",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "考察商业空间或到场诊断",
+        "记一个能支持或推翻判断的观察"
+      ]
+    },
+    {
+      "id": "d0122_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术汇报与例外",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-22",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇报本周偏差、待签认、下周节点",
+        "只决定例外"
+      ]
+    },
+    {
+      "id": "d0122_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号第2条与数据",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-22",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "「一间空铺的门头能否被看见」第2条，讲一个备选方案",
+        "核对两号咨询/预约/成交/耗时",
+        "写下周一个改动"
+      ]
+    },
+    {
+      "id": "d0123_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家庭时间",
+      "scene": "family",
+      "protection": "protected",
+      "date": "2027-01-23",
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "有约定的到店由当班同事接待",
+        "必须本人出席则等时调休"
+      ]
+    },
+    {
+      "id": "d0124_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-01-24",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "保留完整休息日",
+        "预约消息下个工作日回复"
+      ]
+    },
+    {
+      "id": "d0125_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-25",
+      "start": "09:00",
+      "duration": 90,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "家居选题「同一预算，柜内哪些配置优先」",
+        "列一个具体家庭场景",
+        "写三句话脚本"
+      ]
+    },
+    {
+      "id": "d0125_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-25",
+      "start": "10:40",
+      "duration": 80,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "商业选题「看厂房先看谁会专程来」",
+        "列现场能看见的事实",
+        "标出还缺的一项数据"
+      ]
+    },
+    {
+      "id": "d0125_3",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "经营会与异常清单",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-25",
+      "start": "14:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "核对回款、交付风险、负责人",
+        "更新项目异常清单"
+      ]
+    },
+    {
+      "id": "d0126_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号拍摄与发布",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-26",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "本周选题「同一预算，柜内哪些配置优先」",
+        "拍全景、近景、使用动作",
+        "录60秒原声让AI出字幕",
+        "发布并登记户型、时间、来源"
+      ]
+    },
+    {
+      "id": "d0126_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业素材与业主回复",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-26",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "备好「看厂房先看谁会专程来」案例照片",
+        "回复业主并约看图时段"
+      ]
+    },
+    {
+      "id": "d0127_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术指导",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-27",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇总图纸疑点、变更、现场尺寸",
+        "逐项定责任和复核日",
+        "顺手留一段脱敏素材"
+      ]
+    },
+    {
+      "id": "d0127_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号发第一条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-27",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "用案例讲「看厂房先看谁会专程来」",
+        "开头、结论、预约入口分别写"
+      ]
+    },
+    {
+      "id": "d0128_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号答疑第二条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-28",
+      "start": "09:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "针对「同一预算，柜内哪些配置优先」做一条选择题",
+        "讲清哪类家庭适用"
+      ]
+    },
+    {
+      "id": "d0128_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "考察或已约诊断",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-28",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "考察商业空间或到场诊断",
+        "记一个能支持或推翻判断的观察"
+      ]
+    },
+    {
+      "id": "d0129_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术汇报与例外",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-29",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇报本周偏差、待签认、下周节点",
+        "只决定例外"
+      ]
+    },
+    {
+      "id": "d0129_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号第2条与数据",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-01-29",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "「看厂房先看谁会专程来」第2条，讲一个备选方案",
+        "核对两号咨询/预约/成交/耗时",
+        "写下周一个改动"
+      ]
+    },
+    {
+      "id": "d0130_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家庭时间",
+      "scene": "family",
+      "protection": "protected",
+      "date": "2027-01-30",
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "有约定的到店由当班同事接待",
+        "必须本人出席则等时调休"
+      ]
+    },
+    {
+      "id": "d0131_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-01-31",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "保留完整休息日",
+        "预约消息下个工作日回复"
+      ]
+    },
+    {
+      "id": "d0201_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-01",
+      "start": "09:00",
+      "duration": 90,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "家居选题「春节收纳与家人共用厨房」",
+        "列一个具体家庭场景",
+        "写三句话脚本"
+      ]
+    },
+    {
+      "id": "d0201_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-01",
+      "start": "10:40",
+      "duration": 80,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "商业选题「社区商铺节日客流能说明什么」",
+        "列现场能看见的事实",
+        "标出还缺的一项数据"
+      ]
+    },
+    {
+      "id": "d0201_3",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "经营会与异常清单",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-01",
+      "start": "14:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "核对回款、交付风险、负责人",
+        "更新项目异常清单"
+      ]
+    },
+    {
+      "id": "d0202_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "轻量排班",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-02",
+      "start": "10:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "优先处理已约客户和必要交付",
+        "用库存发家居号1条"
+      ]
+    },
+    {
+      "id": "d0203_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "轻量排班",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-03",
+      "start": "10:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "优先处理已约客户和必要交付",
+        "用库存发商业号1条"
+      ]
+    },
+    {
+      "id": "d0204_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "轻量排班",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-04",
+      "start": "10:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "两号各筛一遍咨询",
+        "给出节后可约时段"
+      ]
+    },
+    {
+      "id": "d0205_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "轻量排班",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-05",
+      "start": "10:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "只复核交付异常",
+        "复核预约清单"
+      ]
+    },
+    {
+      "id": "d0206_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家庭时间",
+      "scene": "family",
+      "protection": "protected",
+      "date": "2027-02-06",
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "有约定的到店由当班同事接待",
+        "必须本人出席则等时调休"
+      ]
+    },
+    {
+      "id": "d0207_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-02-07",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "保留完整休息日",
+        "预约消息下个工作日回复"
+      ]
+    },
+    {
+      "id": "d0208_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-08",
+      "start": "09:00",
+      "duration": 90,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "家居选题「高柜里最难拿的三样东西」",
+        "列一个具体家庭场景",
+        "写三句话脚本"
+      ]
+    },
+    {
+      "id": "d0208_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-08",
+      "start": "10:40",
+      "duration": 80,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "商业选题「店内满座能否说明赚钱」",
+        "列现场能看见的事实",
+        "标出还缺的一项数据"
+      ]
+    },
+    {
+      "id": "d0208_3",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "经营会与异常清单",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-08",
+      "start": "14:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "核对回款、交付风险、负责人",
+        "更新项目异常清单"
+      ]
+    },
+    {
+      "id": "d0209_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "轻量排班",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-09",
+      "start": "10:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "优先处理已约客户和必要交付",
+        "用库存发家居号1条"
+      ]
+    },
+    {
+      "id": "d0210_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "轻量排班",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-10",
+      "start": "10:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "优先处理已约客户和必要交付",
+        "用库存发商业号1条"
+      ]
+    },
+    {
+      "id": "d0211_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "轻量排班",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-11",
+      "start": "10:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "两号各筛一遍咨询",
+        "给出节后可约时段"
+      ]
+    },
+    {
+      "id": "d0212_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "轻量排班",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-12",
+      "start": "10:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "只复核交付异常",
+        "复核预约清单"
+      ]
+    },
+    {
+      "id": "d0213_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家庭时间",
+      "scene": "family",
+      "protection": "protected",
+      "date": "2027-02-13",
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "有约定的到店由当班同事接待",
+        "必须本人出席则等时调休"
+      ]
+    },
+    {
+      "id": "d0214_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-02-14",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "保留完整休息日",
+        "预约消息下个工作日回复"
+      ]
+    },
+    {
+      "id": "d0215_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-15",
+      "start": "09:00",
+      "duration": 90,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "家居选题「台面和插座怎样配合使用」",
+        "列一个具体家庭场景",
+        "写三句话脚本"
+      ]
+    },
+    {
+      "id": "d0215_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-15",
+      "start": "10:40",
+      "duration": 80,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "商业选题「门店外带和堂食动线冲突」",
+        "列现场能看见的事实",
+        "标出还缺的一项数据"
+      ]
+    },
+    {
+      "id": "d0215_3",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "经营会与异常清单",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-15",
+      "start": "14:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "核对回款、交付风险、负责人",
+        "更新项目异常清单"
+      ]
+    },
+    {
+      "id": "d0216_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号拍摄与发布",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-16",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "本周选题「台面和插座怎样配合使用」",
+        "拍全景、近景、使用动作",
+        "录60秒原声让AI出字幕",
+        "发布并登记户型、时间、来源"
+      ]
+    },
+    {
+      "id": "d0216_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业素材与业主回复",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-16",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "备好「门店外带和堂食动线冲突」案例照片",
+        "回复业主并约看图时段"
+      ]
+    },
+    {
+      "id": "d0217_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术指导",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-17",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇总图纸疑点、变更、现场尺寸",
+        "逐项定责任和复核日",
+        "顺手留一段脱敏素材"
+      ]
+    },
+    {
+      "id": "d0217_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号发第一条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-17",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "用案例讲「门店外带和堂食动线冲突」",
+        "开头、结论、预约入口分别写"
+      ]
+    },
+    {
+      "id": "d0218_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号答疑第二条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-18",
+      "start": "09:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "针对「台面和插座怎样配合使用」做一条选择题",
+        "讲清哪类家庭适用"
+      ]
+    },
+    {
+      "id": "d0218_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "考察或已约诊断",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-18",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "考察商业空间或到场诊断",
+        "记一个能支持或推翻判断的观察"
+      ]
+    },
+    {
+      "id": "d0219_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术汇报与例外",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-19",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇报本周偏差、待签认、下周节点",
+        "只决定例外"
+      ]
+    },
+    {
+      "id": "d0219_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号第2条与数据",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-19",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "「门店外带和堂食动线冲突」第2条，讲一个备选方案",
+        "核对两号咨询/预约/成交/耗时",
+        "写下周一个改动"
+      ]
+    },
+    {
+      "id": "d0220_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家庭时间",
+      "scene": "family",
+      "protection": "protected",
+      "date": "2027-02-20",
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "有约定的到店由当班同事接待",
+        "必须本人出席则等时调休"
+      ]
+    },
+    {
+      "id": "d0221_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-02-21",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "保留完整休息日",
+        "预约消息下个工作日回复"
+      ]
+    },
+    {
+      "id": "d0222_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-22",
+      "start": "09:00",
+      "duration": 90,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "家居选题「同户型两种储物取舍」",
+        "列一个具体家庭场景",
+        "写三句话脚本"
+      ]
+    },
+    {
+      "id": "d0222_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-22",
+      "start": "10:40",
+      "duration": 80,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "商业选题「旧仓库做展厅还是零售」",
+        "列现场能看见的事实",
+        "标出还缺的一项数据"
+      ]
+    },
+    {
+      "id": "d0222_3",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "经营会与异常清单",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-22",
+      "start": "14:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "核对回款、交付风险、负责人",
+        "更新项目异常清单"
+      ]
+    },
+    {
+      "id": "d0223_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号拍摄与发布",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-23",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "本周选题「同户型两种储物取舍」",
+        "拍全景、近景、使用动作",
+        "录60秒原声让AI出字幕",
+        "发布并登记户型、时间、来源"
+      ]
+    },
+    {
+      "id": "d0223_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业素材与业主回复",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-23",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "备好「旧仓库做展厅还是零售」案例照片",
+        "回复业主并约看图时段"
+      ]
+    },
+    {
+      "id": "d0224_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术指导",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-24",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇总图纸疑点、变更、现场尺寸",
+        "逐项定责任和复核日",
+        "顺手留一段脱敏素材"
+      ]
+    },
+    {
+      "id": "d0224_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号发第一条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-24",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "用案例讲「旧仓库做展厅还是零售」",
+        "开头、结论、预约入口分别写"
+      ]
+    },
+    {
+      "id": "d0225_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号答疑第二条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-25",
+      "start": "09:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "针对「同户型两种储物取舍」做一条选择题",
+        "讲清哪类家庭适用"
+      ]
+    },
+    {
+      "id": "d0225_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "考察或已约诊断",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-25",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "考察商业空间或到场诊断",
+        "记一个能支持或推翻判断的观察"
+      ]
+    },
+    {
+      "id": "d0226_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术汇报与例外",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-26",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇报本周偏差、待签认、下周节点",
+        "只决定例外"
+      ]
+    },
+    {
+      "id": "d0226_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号第2条与数据",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-02-26",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "「旧仓库做展厅还是零售」第2条，讲一个备选方案",
+        "核对两号咨询/预约/成交/耗时",
+        "写下周一个改动"
+      ]
+    },
+    {
+      "id": "d0227_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家庭时间",
+      "scene": "family",
+      "protection": "protected",
+      "date": "2027-02-27",
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "有约定的到店由当班同事接待",
+        "必须本人出席则等时调休"
+      ]
+    },
+    {
+      "id": "d0228_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-02-28",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "保留完整休息日",
+        "预约消息下个工作日回复"
+      ]
+    },
+    {
+      "id": "d0301_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-01",
+      "start": "09:00",
+      "duration": 90,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "家居选题「卧室柜门打开会挡住哪里」",
+        "列一个具体家庭场景",
+        "写三句话脚本"
+      ]
+    },
+    {
+      "id": "d0301_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-01",
+      "start": "10:40",
+      "duration": 80,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "商业选题「办公室边角改造的两个选择」",
+        "列现场能看见的事实",
+        "标出还缺的一项数据"
+      ]
+    },
+    {
+      "id": "d0301_3",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "经营会与异常清单",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-01",
+      "start": "14:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "核对回款、交付风险、负责人",
+        "更新项目异常清单"
+      ]
+    },
+    {
+      "id": "d0302_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号拍摄与发布",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-02",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "本周选题「卧室柜门打开会挡住哪里」",
+        "拍全景、近景、使用动作",
+        "录60秒原声让AI出字幕",
+        "发布并登记户型、时间、来源"
+      ]
+    },
+    {
+      "id": "d0302_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业素材与业主回复",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-02",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "备好「办公室边角改造的两个选择」案例照片",
+        "回复业主并约看图时段"
+      ]
+    },
+    {
+      "id": "d0303_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术指导",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-03",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇总图纸疑点、变更、现场尺寸",
+        "逐项定责任和复核日",
+        "顺手留一段脱敏素材"
+      ]
+    },
+    {
+      "id": "d0303_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号发第一条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-03",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "用案例讲「办公室边角改造的两个选择」",
+        "开头、结论、预约入口分别写"
+      ]
+    },
+    {
+      "id": "d0304_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号答疑第二条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-04",
+      "start": "09:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "针对「卧室柜门打开会挡住哪里」做一条选择题",
+        "讲清哪类家庭适用"
+      ]
+    },
+    {
+      "id": "d0304_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "考察或已约诊断",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-04",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "考察商业空间或到场诊断",
+        "记一个能支持或推翻判断的观察"
+      ]
+    },
+    {
+      "id": "d0305_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术汇报与例外",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-05",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇报本周偏差、待签认、下周节点",
+        "只决定例外"
+      ]
+    },
+    {
+      "id": "d0305_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号第2条与数据",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-05",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "「办公室边角改造的两个选择」第2条，讲一个备选方案",
+        "核对两号咨询/预约/成交/耗时",
+        "写下周一个改动"
+      ]
+    },
+    {
+      "id": "d0306_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家庭时间",
+      "scene": "family",
+      "protection": "protected",
+      "date": "2027-03-06",
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "有约定的到店由当班同事接待",
+        "必须本人出席则等时调休"
+      ]
+    },
+    {
+      "id": "d0307_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-03-07",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "保留完整休息日",
+        "预约消息下个工作日回复"
+      ]
+    },
+    {
+      "id": "d0308_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-08",
+      "start": "09:00",
+      "duration": 90,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "家居选题「全屋报价哪些范围要先说清」",
+        "列一个具体家庭场景",
+        "写三句话脚本"
+      ]
+    },
+    {
+      "id": "d0308_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-08",
+      "start": "10:40",
+      "duration": 80,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "商业选题「租铺前该向业主要哪些数据」",
+        "列现场能看见的事实",
+        "标出还缺的一项数据"
+      ]
+    },
+    {
+      "id": "d0308_3",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "经营会与异常清单",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-08",
+      "start": "14:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "核对回款、交付风险、负责人",
+        "更新项目异常清单"
+      ]
+    },
+    {
+      "id": "d0309_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号拍摄与发布",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-09",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "本周选题「全屋报价哪些范围要先说清」",
+        "拍全景、近景、使用动作",
+        "录60秒原声让AI出字幕",
+        "发布并登记户型、时间、来源"
+      ]
+    },
+    {
+      "id": "d0309_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业素材与业主回复",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-09",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "备好「租铺前该向业主要哪些数据」案例照片",
+        "回复业主并约看图时段"
+      ]
+    },
+    {
+      "id": "d0310_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术指导",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-10",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇总图纸疑点、变更、现场尺寸",
+        "逐项定责任和复核日",
+        "顺手留一段脱敏素材"
+      ]
+    },
+    {
+      "id": "d0310_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号发第一条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-10",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "用案例讲「租铺前该向业主要哪些数据」",
+        "开头、结论、预约入口分别写"
+      ]
+    },
+    {
+      "id": "d0311_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号答疑第二条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-11",
+      "start": "09:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "针对「全屋报价哪些范围要先说清」做一条选择题",
+        "讲清哪类家庭适用"
+      ]
+    },
+    {
+      "id": "d0311_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "考察或已约诊断",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-11",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "考察商业空间或到场诊断",
+        "记一个能支持或推翻判断的观察"
+      ]
+    },
+    {
+      "id": "d0312_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术汇报与例外",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-12",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇报本周偏差、待签认、下周节点",
+        "只决定例外"
+      ]
+    },
+    {
+      "id": "d0312_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号第2条与数据",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-12",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "「租铺前该向业主要哪些数据」第2条，讲一个备选方案",
+        "核对两号咨询/预约/成交/耗时",
+        "写下周一个改动"
+      ]
+    },
+    {
+      "id": "d0313_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家庭时间",
+      "scene": "family",
+      "protection": "protected",
+      "date": "2027-03-13",
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "有约定的到店由当班同事接待",
+        "必须本人出席则等时调休"
+      ]
+    },
+    {
+      "id": "d0314_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-03-14",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "保留完整休息日",
+        "预约消息下个工作日回复"
+      ]
+    },
+    {
+      "id": "d0315_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-15",
+      "start": "09:00",
+      "duration": 90,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "家居选题「柜体安装前现场必须复核什么」",
+        "列一个具体家庭场景",
+        "写三句话脚本"
+      ]
+    },
+    {
+      "id": "d0315_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-15",
+      "start": "10:40",
+      "duration": 80,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "商业选题「街区有人经过为何进店少」",
+        "列现场能看见的事实",
+        "标出还缺的一项数据"
+      ]
+    },
+    {
+      "id": "d0315_3",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "经营会与异常清单",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-15",
+      "start": "14:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "核对回款、交付风险、负责人",
+        "更新项目异常清单"
+      ]
+    },
+    {
+      "id": "d0316_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号拍摄与发布",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-16",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "本周选题「柜体安装前现场必须复核什么」",
+        "拍全景、近景、使用动作",
+        "录60秒原声让AI出字幕",
+        "发布并登记户型、时间、来源"
+      ]
+    },
+    {
+      "id": "d0316_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业素材与业主回复",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-16",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "备好「街区有人经过为何进店少」案例照片",
+        "回复业主并约看图时段"
+      ]
+    },
+    {
+      "id": "d0317_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术指导",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-17",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇总图纸疑点、变更、现场尺寸",
+        "逐项定责任和复核日",
+        "顺手留一段脱敏素材"
+      ]
+    },
+    {
+      "id": "d0317_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号发第一条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-17",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "用案例讲「街区有人经过为何进店少」",
+        "开头、结论、预约入口分别写"
+      ]
+    },
+    {
+      "id": "d0318_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号答疑第二条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-18",
+      "start": "09:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "针对「柜体安装前现场必须复核什么」做一条选择题",
+        "讲清哪类家庭适用"
+      ]
+    },
+    {
+      "id": "d0318_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "考察或已约诊断",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-18",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "考察商业空间或到场诊断",
+        "记一个能支持或推翻判断的观察"
+      ]
+    },
+    {
+      "id": "d0319_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术汇报与例外",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-19",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇报本周偏差、待签认、下周节点",
+        "只决定例外"
+      ]
+    },
+    {
+      "id": "d0319_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号第2条与数据",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-19",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "「街区有人经过为何进店少」第2条，讲一个备选方案",
+        "核对两号咨询/预约/成交/耗时",
+        "写下周一个改动"
+      ]
+    },
+    {
+      "id": "d0320_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家庭时间",
+      "scene": "family",
+      "protection": "protected",
+      "date": "2027-03-20",
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "有约定的到店由当班同事接待",
+        "必须本人出席则等时调休"
+      ]
+    },
+    {
+      "id": "d0321_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-03-21",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "保留完整休息日",
+        "预约消息下个工作日回复"
+      ]
+    },
+    {
+      "id": "d0322_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-22",
+      "start": "09:00",
+      "duration": 90,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "家居选题「入住后怎样判断收纳有效」",
+        "列一个具体家庭场景",
+        "写三句话脚本"
+      ]
+    },
+    {
+      "id": "d0322_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号选题与脚本",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-22",
+      "start": "10:40",
+      "duration": 80,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "商业选题「闲置厂房两个用途怎样比较」",
+        "列现场能看见的事实",
+        "标出还缺的一项数据"
+      ]
+    },
+    {
+      "id": "d0322_3",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "经营会与异常清单",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-22",
+      "start": "14:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "核对回款、交付风险、负责人",
+        "更新项目异常清单"
+      ]
+    },
+    {
+      "id": "d0323_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号拍摄与发布",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-23",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "本周选题「入住后怎样判断收纳有效」",
+        "拍全景、近景、使用动作",
+        "录60秒原声让AI出字幕",
+        "发布并登记户型、时间、来源"
+      ]
+    },
+    {
+      "id": "d0323_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业素材与业主回复",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-23",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "备好「闲置厂房两个用途怎样比较」案例照片",
+        "回复业主并约看图时段"
+      ]
+    },
+    {
+      "id": "d0324_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术指导",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-24",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇总图纸疑点、变更、现场尺寸",
+        "逐项定责任和复核日",
+        "顺手留一段脱敏素材"
+      ]
+    },
+    {
+      "id": "d0324_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号发第一条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-24",
+      "start": "13:30",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "用案例讲「闲置厂房两个用途怎样比较」",
+        "开头、结论、预约入口分别写"
+      ]
+    },
+    {
+      "id": "d0325_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家居号答疑第二条",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-25",
+      "start": "09:00",
+      "duration": 120,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "针对「入住后怎样判断收纳有效」做一条选择题",
+        "讲清哪类家庭适用"
+      ]
+    },
+    {
+      "id": "d0325_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "考察或已约诊断",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-25",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "考察商业空间或到场诊断",
+        "记一个能支持或推翻判断的观察"
+      ]
+    },
+    {
+      "id": "d0326_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "技术汇报与例外",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-26",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "汇报本周偏差、待签认、下周节点",
+        "只决定例外"
+      ]
+    },
+    {
+      "id": "d0326_2",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "商业号第2条与数据",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-26",
+      "start": "13:30",
+      "duration": 150,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "「闲置厂房两个用途怎样比较」第2条，讲一个备选方案",
+        "核对两号咨询/预约/成交/耗时",
+        "写下周一个改动"
+      ]
+    },
+    {
+      "id": "d0327_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "家庭时间",
+      "scene": "family",
+      "protection": "protected",
+      "date": "2027-03-27",
+      "start": "10:00",
+      "duration": 180,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "有约定的到店由当班同事接待",
+        "必须本人出席则等时调休"
+      ]
+    },
+    {
+      "id": "d0328_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "休息",
+      "scene": "rest",
+      "protection": "protected",
+      "date": "2027-03-28",
+      "start": "09:00",
+      "duration": 15,
+      "priority": 4,
+      "remind": {
+        "before": 10,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "保留完整休息日",
+        "预约消息下个工作日回复"
+      ]
+    },
+    {
+      "id": "d0329_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "汇总家居号",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-29",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "逐条对照来源、到店、报价、实收",
+        "挑出询盘最多和无人咨询的各一条",
+        "下午核对服务能力"
+      ]
+    },
+    {
+      "id": "d0330_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "汇总商业号",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-30",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "回访已交付客户，记录建议是否采用",
+        "核算全部准备和沟通工时"
+      ]
+    },
+    {
+      "id": "d0331_1",
+      "taskType": "dated",
+      "mode": "fixed",
+      "title": "季度汇报与取舍",
+      "scene": "work",
+      "protection": "normal",
+      "date": "2027-03-31",
+      "start": "09:00",
+      "duration": 180,
+      "priority": 3,
+      "remind": {
+        "before": 5,
+        "atStart": true,
+        "snooze": 10
+      },
+      "checklist": [
+        "确认未结项目责任人和回款节点",
+        "各号保留一个有效栏目并排下一周",
+        "决定维持、调整或暂停投入"
+      ]
+    },
+    {
+      "id": "msg_am",
+      "taskType": "recurring",
+      "mode": "flexible",
+      "title": "私信窗口·上午",
+      "scene": "work",
+      "protection": "normal",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "window": {
+        "from": "11:40",
+        "to": "12:00"
+      },
+      "duration": 15,
+      "timesPerDay": 1,
+      "priority": 2,
+      "remind": {
+        "before": 0,
+        "atStart": true,
+        "snooze": 5
+      },
+      "checklist": [
+        "回复两号私信",
+        "记录来源、预算、负责人、下次联系日"
+      ]
+    },
+    {
+      "id": "msg_pm",
+      "taskType": "recurring",
+      "mode": "flexible",
+      "title": "私信窗口·下午",
+      "scene": "work",
+      "protection": "normal",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "window": {
+        "from": "17:10",
+        "to": "17:30"
+      },
+      "duration": 15,
+      "timesPerDay": 1,
+      "priority": 2,
+      "remind": {
+        "before": 0,
+        "atStart": true,
+        "snooze": 5
+      },
+      "checklist": [
+        "当天咨询当天回",
+        "商业号约10分钟电话确认范围"
+      ]
     }
   ]
 }

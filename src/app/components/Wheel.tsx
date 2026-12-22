@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const ITEM = 36
 const VISIBLE = 5
@@ -23,6 +23,11 @@ export function Wheel({
   const suppress = useRef(false)
   const timer = useRef<number | undefined>(undefined)
   const idx = Math.max(0, options.findIndex((o) => o.value === value))
+  const [active, setActive] = useState(idx)
+
+  useEffect(() => {
+    setActive(idx)
+  }, [idx])
 
   useEffect(() => {
     const el = ref.current
@@ -41,13 +46,18 @@ export function Wheel({
 
   const handleScroll = () => {
     if (suppress.current) return
+    const el = ref.current
+    if (!el) return
+    // 滑动过程中立刻高亮当前停靠项，等停稳再回调，避免文字发「木」
+    const now = Math.max(0, Math.min(options.length - 1, Math.round(el.scrollTop / ITEM)))
+    setActive(now)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => {
-      const el = ref.current
-      if (!el) return
-      const next = Math.max(0, Math.min(options.length - 1, Math.round(el.scrollTop / ITEM)))
+      const cur = ref.current
+      if (!cur) return
+      const next = Math.max(0, Math.min(options.length - 1, Math.round(cur.scrollTop / ITEM)))
       suppress.current = true
-      el.scrollTo({ top: next * ITEM, behavior: 'smooth' })
+      cur.scrollTo({ top: next * ITEM, behavior: 'smooth' })
       window.setTimeout(() => {
         suppress.current = false
       }, 120)
@@ -58,8 +68,9 @@ export function Wheel({
 
   return (
     <div className="relative flex-1" style={{ height: ITEM * VISIBLE }}>
+      {/* 只留两条细线做定位，中间透明，不遮挡数字 */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 rounded-lg bg-indigo-50"
+        className="pointer-events-none absolute inset-x-2 top-1/2 -translate-y-1/2 border-y border-neutral-200"
         style={{ height: ITEM }}
       />
       <div
@@ -68,18 +79,18 @@ export function Wheel({
         className="no-scrollbar h-full snap-y snap-mandatory overflow-y-scroll"
         style={{ paddingTop: PAD, paddingBottom: PAD }}
       >
-        {options.map((o) => (
+        {options.map((o, i) => (
           <div
             key={o.value}
             className="flex snap-center items-center justify-center tabular-nums"
             style={{ height: ITEM }}
           >
             <span
-              className={
-                o.value === value
-                  ? 'text-[16px] font-medium text-indigo-700'
-                  : 'text-[14px] text-neutral-400'
-              }
+              className={`inline-block origin-center text-[15px] transition-all duration-100 ${
+                i === active
+                  ? 'scale-125 font-semibold text-neutral-900'
+                  : 'scale-100 text-neutral-400'
+              }`}
             >
               {o.label}
             </span>

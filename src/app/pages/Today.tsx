@@ -42,7 +42,15 @@ const SCENE_LABEL: Record<string, string> = {
   rest: '休息',
 }
 
-export function TodayPage({ refreshKey, onChanged }: { refreshKey: number; onChanged: () => void }) {
+export function TodayPage({
+  refreshKey,
+  onChanged,
+  jumpDate,
+}: {
+  refreshKey: number
+  onChanged: () => void
+  jumpDate?: { date: string; n: number }
+}) {
   const [date, setDate] = useState(todayStr())
   const [view, setView] = useState<View | null>(null)
   const [panel, setPanel] = useState<Occurrence | null>(null)
@@ -53,6 +61,11 @@ export function TodayPage({ refreshKey, onChanged }: { refreshKey: number; onCha
   const [note, setNote] = useState('')
   const [recHidden, setRecHidden] = useState(false)
   const [tick, setTick] = useState(0)
+
+  // 从日历点「在今日页打开这天」时跳转
+  useEffect(() => {
+    if (jumpDate) setDate(jumpDate.date)
+  }, [jumpDate])
 
   // 每分钟重算一次，让空档推荐和「已过期」状态自己跟上时间
   useEffect(() => {
@@ -405,6 +418,9 @@ function TaskRow({
         <div className={`text-[15px] ${done ? 'text-neutral-400 line-through' : 'text-neutral-900'}`}>
           {block.title}
         </div>
+        {block.checklist[0] && (
+          <div className="mt-0.5 truncate text-[12px] text-neutral-500">{block.checklist[0]}</div>
+        )}
         <div className="mt-1 flex flex-wrap items-center gap-1.5">
           <span className={`h-1.5 w-1.5 rounded-full ${SCENE_COLOR[block.scene]}`} />
           <span className="text-[11px] text-neutral-500">{SCENE_LABEL[block.scene]}</span>
