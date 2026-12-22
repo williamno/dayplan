@@ -27,3 +27,16 @@ begin
 end; $$;
 revoke all on function public.save_dayplan_snapshot(bigint,jsonb) from public;
 grant execute on function public.save_dayplan_snapshot(bigint,jsonb) to authenticated;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'dayplan_snapshots'
+  ) then
+    alter publication supabase_realtime add table public.dayplan_snapshots;
+  end if;
+end;
+$$;
