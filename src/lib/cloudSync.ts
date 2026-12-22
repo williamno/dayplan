@@ -4,7 +4,7 @@ import { isApplyingCloudSnapshot, setApplyingCloudSnapshot } from './syncGuard'
 import type { Block, DayLog, Occurrence, PlanMeta, Settings } from '../types'
 
 const VERSION_KEY = 'dayplan.cloud.version'
-const READY_KEY = 'dayplan.cloud.ready'
+const READY_KEY = 'dayplan.cloud.ready'\nconst DIRTY_KEY = 'dayplan.cloud.dirty'
 const TABLES = [db.plans, db.blocks, db.occurrences, db.logs, db.settings] as const
 
 export interface DayPlanSnapshot {
@@ -81,7 +81,7 @@ async function writeRemote(snapshot: DayPlanSnapshot, expectedVersion: number): 
 
 function markReady(version: number) {
   localStorage.setItem(VERSION_KEY, String(version))
-  localStorage.setItem(READY_KEY, '1')
+  localStorage.setItem(READY_KEY, '1')\n  localStorage.removeItem(DIRTY_KEY)
 }
 
 export async function initializeCloudSync(): Promise<BootstrapResult> {
