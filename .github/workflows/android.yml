@@ -2,7 +2,9 @@ name: Build APK
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - 'codex/**'
   workflow_dispatch:
 
 permissions:
@@ -26,12 +28,11 @@ jobs:
 
       - uses: android-actions/setup-android@v3
         with:
-          # 不要装 tools 包：新版 SDK 已移除该包，会直接报 Failed to find package 'tools'
           packages: platform-tools
           accept-android-sdk-licenses: true
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Prepare Android project
         run: node scripts/setup-android.mjs
@@ -46,19 +47,20 @@ jobs:
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dayplan-debug-apk
+          name: dayplan-apk-${{ github.ref_name }}-${{ github.run_number }}
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
 
-      # 手机端直接点链接下载安装包，不用登录、不用解压
+      # 只有 main 分支允许更新正式下载入口；开发分支仅产出构建附件。
       - name: Publish APK to latest release
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: 日序 最新开发版
-          body: 每次推送到 main 自动覆盖更新，直接点下面的 .apk 安装。
+          name: 日序 最新稳定版
+          body: main 分支构建的稳定版本。
           files: android/app/build/outputs/apk/debug/app-debug.apk
           overwrite_files: true
