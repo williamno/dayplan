@@ -403,7 +403,7 @@ function TaskRow({
   const timeText = occ.startAt
     ? `${fmtClock(new Date(occ.startAt).getTime())}–${occ.endAt ? fmtClock(new Date(occ.endAt).getTime()) : ''}`
     : block.window
-      ? `窗口 ${block.window.from}–${block.window.to}`
+      ? `${block.window.from}–${block.window.to}`
       : '待安排'
 
   return (
@@ -413,7 +413,7 @@ function TaskRow({
         overdue ? 'border-amber-300' : 'border-neutral-200'
       } ${done || skipped ? 'opacity-55' : ''}`}
     >
-      <div className="w-[74px] shrink-0 pt-0.5 text-[12px] tabular-nums text-neutral-500">{timeText}</div>
+      <div className="w-[84px] shrink-0 pt-0.5 text-[11px] tabular-nums leading-4 text-neutral-500">{timeText}</div>
       <div className="min-w-0 flex-1">
         <div className={`text-[15px] ${done ? 'text-neutral-400 line-through' : 'text-neutral-900'}`}>
           {block.title}

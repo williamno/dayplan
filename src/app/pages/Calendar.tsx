@@ -316,7 +316,7 @@ function timeOf(o: Occurrence): string {
   if (o.startAt) {
     return `${fmtClock(new Date(o.startAt).getTime())}–${o.endAt ? fmtClock(new Date(o.endAt).getTime()) : ''}`
   }
-  if (o.windowFrom) return `窗口 ${o.windowFrom}–${o.windowTo}`
+  if (o.windowFrom) return `${o.windowFrom}–${o.windowTo}`
   return '待安排'
 }
 
