@@ -5,7 +5,9 @@ import { PlanPage } from './pages/Plan'
 import { LogPage } from './pages/Log'
 import { SettingsPage } from './pages/Settings'
 import { Onboarding } from './pages/Onboarding'
-import { isNative } from '../features/notify/permission'\nimport { CloudGate } from './CloudGate'\nimport { attachCloudSyncListeners, attachCloudRealtime, refreshFromCloud } from '../lib/cloudSync'
+import { isNative } from '../features/notify/permission'
+import { CloudGate } from './CloudGate'
+import { attachCloudSyncListeners, attachCloudRealtime, refreshFromCloud } from '../lib/cloudSync'
 
 type Tab = 'today' | 'calendar' | 'plan' | 'log' | 'settings'
 const ONBOARD_KEY = 'dayplan.onboarded'
@@ -146,4 +148,7 @@ function AppContent() {
     </div>
   )
 }
-\nexport function App() {\n  return <CloudGate><AppContent /></CloudGate>\n}\n
+
+export function App() {
+  return <CloudGate><AppContent /></CloudGate>
+}
