@@ -12,3 +12,6 @@ android/app/src/main/assets/public/
 *.apk
 *.keystore
 !keystore/debug.keystore
+
+.env.local
+.env.*.local
