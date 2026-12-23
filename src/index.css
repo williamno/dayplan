@@ -38,3 +38,20 @@ button {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+
+/* Desktop browser: retain comfortable reading width and allow normal page scrolling. */
+@media (min-width: 1024px) {
+  html, body, #root {
+    min-height: 100%;
+    height: auto;
+  }
+
+  body {
+    overscroll-behavior-y: auto;
+  }
+
+  input, textarea, select, button {
+    touch-action: manipulation;
+  }
+}
