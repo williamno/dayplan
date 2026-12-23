@@ -20,7 +20,8 @@
     "dexie": "^4.0.10",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "zod": "^3.23.8"
+    "zod": "^3.23.8",
+    "@supabase/supabase-js": "^2.90.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0",

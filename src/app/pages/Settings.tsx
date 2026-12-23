@@ -9,6 +9,7 @@ import {
   scheduleTestNotification,
   type PermissionReport,
 } from '../../features/notify/permission'
+import { syncNotifications } from '../../features/notify/scheduler'
 import { exportAllData, importAllData } from '../../features/plan/importer'
 import { checkPlanSource } from '../../features/plan/autoUpdate'
 import { TimeWheel } from '../components/Wheel'
@@ -203,6 +204,7 @@ export function SettingsPage({ refreshKey, onChanged }: { refreshKey: number; on
             onClick={() =>
               void (async () => {
                 await askNotificationPermission()
+                await syncNotifications()
                 await load()
               })()
             }
@@ -213,6 +215,7 @@ export function SettingsPage({ refreshKey, onChanged }: { refreshKey: number; on
             onClick={() =>
               void (async () => {
                 await openExactAlarmSettings()
+                await syncNotifications()
                 await load()
               })()
             }

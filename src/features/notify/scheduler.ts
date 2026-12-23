@@ -7,6 +7,7 @@ import { notificationId } from './ids'
 
 const CHANNEL_ID = 'plan'
 const HORIZON_HOURS = 48
+const TIME_TOLERANCE_MS = 1000
 
 export interface NotifPayload extends ScheduledNotif {
   title: string
@@ -26,7 +27,7 @@ export function buildDesired(params: {
   const seen = new Set<number>()
 
   const push = (occ: Occurrence, slot: 0 | 1 | 2 | 3, atMs: number, title: string, body: string) => {
-    if (atMs <= nowMs || atMs > limit) return
+    if (!Number.isFinite(atMs) || atMs <= nowMs || atMs > limit) return
     const id = notificationId(occ.id, slot)
     if (seen.has(id)) return
     seen.add(id)
@@ -40,6 +41,7 @@ export function buildDesired(params: {
 
     if (block.mode === 'fixed' && occ.startAt) {
       const startMs = new Date(occ.startAt).getTime()
+      if (!Number.isFinite(startMs)) continue
       const before = block.remind.before ?? 5
       if (before > 0) {
         push(occ, 0, startMs - before * 60000, `还有 ${before} 分钟：${block.title}`, '先准备一下，别手忙脚乱')
@@ -79,74 +81,128 @@ async function ensureChannel() {
   }
 }
 
+async function cancelRows(rows: ScheduledNotif[]): Promise<number> {
+  if (rows.length === 0) return 0
+  await LocalNotifications.cancel({ notifications: rows.map((row) => ({ id: row.id })) })
+  await db.scheduledNotifs.bulkDelete(rows.map((row) => row.id))
+  return rows.length
+}
+
 /**
- * 增量同步：只取消消失的、只新增缺失的，绝不全量清空。
- * 全量重建会误杀正在响铃的通知。
+ * 增量同步提醒：
+ * - 只处理当前生效计划，避免归档计划的旧任务误触发；
+ * - 同一任务改时间后，取消旧排程并按新时间重排；
+ * - 尽量与 Android 实际待处理通知核对，修复系统清理后本地记录仍在的问题；
+ * - 不清空全部通知，避免误杀测试提醒或其他通知。
  */
 export async function syncNotifications(): Promise<{
   added: number
   removed: number
   skipped: boolean
 }> {
-  const plan = await getActivePlan()
-  if (!plan) return { added: 0, removed: 0, skipped: true }
+  if (!Capacitor.isNativePlatform()) return { added: 0, removed: 0, skipped: true }
 
-  const blocks = new Map((await getBlocksOfPlan(plan.id)).map((b) => [b.id, b]))
-  const settings = await getSettings()
-
-  const today = todayStr()
-  const occurrences = await db.occurrences
-    .where('date')
-    .between(addDaysStr(today, -1), addDaysStr(today, 2), true, true)
-    .filter((o) => o.status === 'pending')
-    .toArray()
-
-  const desired = buildDesired({ now: new Date(), occurrences, blocks, settings })
   const current = await db.scheduledNotifs.toArray()
+  const plan = await getActivePlan()
 
-  const desiredIds = new Set(desired.map((d) => d.id))
-  const currentIds = new Set(current.map((c) => c.id))
+  if (!plan) {
+    try {
+      const removed = await cancelRows(current)
+      return { added: 0, removed, skipped: false }
+    } catch (e) {
+      console.warn('清理旧计划通知失败', e)
+      return { added: 0, removed: 0, skipped: true }
+    }
+  }
 
-  const toCancel = current.filter((c) => !desiredIds.has(c.id))
-  const toAdd = desired.filter((d) => !currentIds.has(d.id))
-
-  if (!Capacitor.isNativePlatform()) {
+  try {
+    const permission = await LocalNotifications.checkPermissions()
+    if (permission.display !== 'granted') {
+      return { added: 0, removed: 0, skipped: true }
+    }
+  } catch (e) {
+    console.warn('检查通知权限失败', e)
     return { added: 0, removed: 0, skipped: true }
   }
 
-  await ensureChannel()
+  const blocks = new Map((await getBlocksOfPlan(plan.id)).map((block) => [block.id, block]))
+  const settings = await getSettings()
+  const today = todayStr()
+  const occurrences = (await db.occurrences
+    .where('date')
+    .between(addDaysStr(today, -1), addDaysStr(today, 2), true, true)
+    .filter((occ) => occ.planId === plan.id && occ.status === 'pending')
+    .toArray())
+
+  const desired = buildDesired({ now: new Date(), occurrences, blocks, settings })
+  const desiredById = new Map(desired.map((item) => [item.id, item]))
+  const currentById = new Map(current.map((item) => [item.id, item]))
+
+  let pendingIds: Set<number> | undefined
+  try {
+    const pending = await LocalNotifications.getPending()
+    pendingIds = new Set(pending.notifications.map((item) => item.id))
+  } catch (e) {
+    // Older plugin builds may not expose pending notifications; DB reconciliation still works.
+    console.warn('读取系统待处理通知失败，改用本地排程记录', e)
+  }
+
+  const toCancel = current.filter((item) => {
+    const wanted = desiredById.get(item.id)
+    return !wanted || Math.abs(wanted.at - item.at) > TIME_TOLERANCE_MS
+  })
 
   let removed = 0
+  const cancelFailedIds = new Set<number>()
   if (toCancel.length > 0) {
     try {
-      await LocalNotifications.cancel({ notifications: toCancel.map((c) => ({ id: c.id })) })
-      await db.scheduledNotifs.bulkDelete(toCancel.map((c) => c.id))
-      removed = toCancel.length
+      removed += await cancelRows(toCancel)
     } catch (e) {
-      console.warn('取消通知失败', e)
+      console.warn('取消旧通知失败', e)
+      toCancel.forEach((item) => cancelFailedIds.add(item.id))
     }
   }
+
+  const toAdd = desired.filter((item) => {
+    const existing = currentById.get(item.id)
+    const needsNewTime = !existing || Math.abs(existing.at - item.at) > TIME_TOLERANCE_MS
+    const missingFromSystem = pendingIds ? !pendingIds.has(item.id) : false
+    return !cancelFailedIds.has(item.id) && (needsNewTime || missingFromSystem)
+  })
 
   let added = 0
   if (toAdd.length > 0) {
     try {
+      await ensureChannel()
       await LocalNotifications.schedule({
-        notifications: toAdd.map((d) => ({
-          id: d.id,
-          title: d.title,
-          body: d.body,
+        notifications: toAdd.map((item) => ({
+          id: item.id,
+          title: item.title,
+          body: item.body,
           channelId: CHANNEL_ID,
-          schedule: { at: new Date(d.at), allowWhileIdle: true },
-          extra: { occurrenceId: d.occurrenceId },
+          schedule: { at: new Date(item.at), allowWhileIdle: true },
+          extra: { occurrenceId: item.occurrenceId },
         })),
       })
-      await db.scheduledNotifs.bulkPut(toAdd.map(({ id, occurrenceId, slot, at }) => ({ id, occurrenceId, slot, at })))
+      await db.scheduledNotifs.bulkPut(
+        toAdd.map(({ id, occurrenceId, slot, at: scheduledAt }) => ({
+          id,
+          occurrenceId,
+          slot,
+          at: scheduledAt,
+        })),
+      )
+      const successfulIds = new Set(toAdd.map((item) => item.occurrenceId))
+      const successful = occurrences.filter((occ) => successfulIds.has(occ.id))
+      if (successful.length > 0) {
+        await db.occurrences.bulkPut(successful.map((occ) => ({ ...occ, scheduleStatus: 'ok' as const })))
+      }
       added = toAdd.length
     } catch (e) {
       console.warn('排程通知失败', e)
-      const ids = new Set(toAdd.map((d) => d.occurrenceId))
-      const failed = occurrences.filter((o) => ids.has(o.id))
-      await db.occurrences.bulkPut(failed.map((o) => ({ ...o, scheduleStatus: 'failed' as const })))
+      const ids = new Set(toAdd.map((item) => item.occurrenceId))
+      const failed = occurrences.filter((occ) => ids.has(occ.id))
+      await db.occurrences.bulkPut(failed.map((occ) => ({ ...occ, scheduleStatus: 'failed' as const })))
     }
   }
 
@@ -159,10 +215,10 @@ export async function cancelOccurrenceNotifications(occurrenceId: string): Promi
   if (rows.length === 0) return
   if (Capacitor.isNativePlatform()) {
     try {
-      await LocalNotifications.cancel({ notifications: rows.map((r) => ({ id: r.id })) })
+      await LocalNotifications.cancel({ notifications: rows.map((row) => ({ id: row.id })) })
     } catch (e) {
       console.warn('取消通知失败', e)
     }
   }
-  await db.scheduledNotifs.bulkDelete(rows.map((r) => r.id))
+  await db.scheduledNotifs.bulkDelete(rows.map((row) => row.id))
 }
