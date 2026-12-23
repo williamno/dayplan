@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'codex/**'
+      - main
   workflow_dispatch:
 
 permissions:
@@ -30,13 +31,20 @@ jobs:
           cache: 'npm'
       - name: Install dependencies
         run: npm install
+      - name: Require private cloud login configuration
+        run: |
+          test -n "$VITE_SUPABASE_URL" || (echo "Missing VITE_SUPABASE_URL secret; refusing to publish an unauthenticated site." && exit 1)
+          test -n "$VITE_SUPABASE_ANON_KEY" || (echo "Missing VITE_SUPABASE_ANON_KEY secret; refusing to publish an unauthenticated site." && exit 1)
       - name: Build web app
         run: npm run build
+      - name: Keep personal plan seed out of the public web artifact
+        run: rm -f dist/sample-plan.json
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
