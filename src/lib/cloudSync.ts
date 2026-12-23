@@ -97,7 +97,7 @@ export async function initializeCloudSync(): Promise<BootstrapResult> {
   // when neither this device nor the cloud already has user data. Never overwrite
   // an existing cloud snapshot or a plan already created by the user.
   if (!localData && !cloudData) {
-    const response = await fetch('/sample-plan.json', { cache: 'no-store' })
+    const response = await fetch(`${import.meta.env.BASE_URL}sample-plan.json`, { cache: 'no-store' })
     if (!response.ok) throw new Error(`内置90天计划读取失败：HTTP ${response.status}`)
     const source = await response.text()
     const preview = await previewImport(source, 'new')
