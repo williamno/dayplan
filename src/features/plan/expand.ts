@@ -81,14 +81,15 @@ export async function ensureExpanded(days = EXPAND_DAYS): Promise<number> {
   const planEnd = addDaysStr(plan.start, plan.days - 1)
   const today = todayStr()
 
-  // 从今天开始（若计划尚未开始则从计划首日开始），不超出计划范围
-  let cursor = today > plan.start ? today : plan.start
+  // 日历是全年事务日历，不受90天计划起止日期限制。
+  // 周期模板仅在计划有效期内展开；单次 dated 任务可安排在任意日期。
+  let cursor = today
   let added = 0
 
   for (let i = 0; i < days; i++) {
-    if (cursor > planEnd) break
     const date = cursor
     for (const block of blocks) {
+      if (block.taskType === 'recurring' && (date < plan.start || date > planEnd)) continue
       if (!hitsDate(block, date)) continue
       for (let seq = 1; seq <= block.timesPerDay; seq++) {
         const id = occurrenceId(block, date, seq)
