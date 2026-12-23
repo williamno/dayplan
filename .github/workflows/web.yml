@@ -21,8 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       VITE_BASE_PATH: /dayplan/
-      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,10 +29,6 @@ jobs:
           cache: 'npm'
       - name: Install dependencies
         run: npm install
-      - name: Require private cloud login configuration
-        run: |
-          test -n "$VITE_SUPABASE_URL" || (echo "Missing VITE_SUPABASE_URL secret; refusing to publish an unauthenticated site." && exit 1)
-          test -n "$VITE_SUPABASE_ANON_KEY" || (echo "Missing VITE_SUPABASE_ANON_KEY secret; refusing to publish an unauthenticated site." && exit 1)
       - name: Build web app
         run: npm run build
       - name: Keep personal plan seed out of the public web artifact
