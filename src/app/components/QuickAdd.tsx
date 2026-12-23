@@ -3,7 +3,7 @@ import { db, getActivePlan } from '../../db'
 import type { Block, PlanMeta } from '../../types'
 import { describeParsed, parseQuickAdd, shortDate } from '../../lib/nlp'
 import { addDaysStr, todayStr } from '../../lib/time'
-import { ensureExpanded } from '../../features/plan/expand'
+import { ensureExpanded, makeOccurrence } from '../../features/plan/expand'
 import { syncNotifications } from '../../features/notify/scheduler'
 import { DurationWheel, TimeWheel } from './Wheel'
 import { Button, Modal } from '../ui'
@@ -69,6 +69,9 @@ export function QuickAdd({
       checklist: [],
     }
     await db.blocks.put(block)
+    // QuickAdd is a real calendar event, not constrained by the imported 90-day plan window.
+    const occurrence = makeOccurrence(plan, block, date, 1)
+    await db.occurrences.put({ ...occurrence, source: 'manual', manualOverride: true })
     await ensureExpanded()
     await syncNotifications()
     onAdded()
