@@ -1,6 +1,7 @@
 import { getSupabase } from './supabase'
 import { db } from '../db'
 import { isApplyingCloudSnapshot, setApplyingCloudSnapshot } from './syncGuard'
+import { previewImport, commitImport } from '../features/plan/importer'
 import type { Block, DayLog, Occurrence, PlanMeta, Settings } from '../types'
 
 const VERSION_KEY = 'dayplan.cloud.version'
@@ -88,9 +89,23 @@ function markReady(version: number) {
 
 export async function initializeCloudSync(): Promise<BootstrapResult> {
   if (!getSupabase()) return { status: 'not-configured' }
-  const [local, remote] = await Promise.all([readLocalSnapshot(), readRemote()])
-  const localData = hasLocalData(local)
+  let [local, remote] = await Promise.all([readLocalSnapshot(), readRemote()])
+  let localData = hasLocalData(local)
   const cloudData = Boolean(remote && remote.version > 0 && hasLocalData(remote.snapshot as DayPlanSnapshot))
+
+  // First login on a brand-new account/device: seed the bundled 90-day plan only
+  // when neither this device nor the cloud already has user data. Never overwrite
+  // an existing cloud snapshot or a plan already created by the user.
+  if (!localData && !cloudData) {
+    const response = await fetch('/sample-plan.json', { cache: 'no-store' })
+    if (!response.ok) throw new Error(`内置90天计划读取失败：HTTP ${response.status}`)
+    const source = await response.text()
+    const preview = await previewImport(source, 'new')
+    if (preview.blocked) throw new Error('内置90天计划校验失败，暂不能初始化')
+    await commitImport(preview)
+    local = await readLocalSnapshot()
+    localData = hasLocalData(local)
+  }
   const alreadyLinked = localStorage.getItem(READY_KEY) === '1'
 
   if (remote && remote.version > 0 && !alreadyLinked && localData && cloudData) {
