@@ -75,3 +75,31 @@ jobs:
           body: main 分支构建的稳定版本。
           files: android/app/build/outputs/apk/debug/app-debug.apk
           overwrite_files: true
+
+      # 部署到自建服务器：网页版 + plan.json + APK 走同一目录，国内访问更快
+      # 未配置 secrets 时自动跳过，不影响 GitHub 上的正常出包
+      - name: Deploy to own server
+        if: github.ref == 'refs/heads/main' && secrets.SSH_HOST != ''
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          KEY="$HOME/.ssh/deploy_key"
+          mkdir -p ~/.ssh
+          printf '%s' "$SSH_KEY" > "$KEY"
+          chmod 600 "$KEY"
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> "$HOME/.ssh/known_hosts" 2>/dev/null
+          rsync -az --delete-after \
+            --exclude 'plan.json' --exclude 'app-debug.apk' \
+            -e "ssh -i $KEY -p $SSH_PORT -o StrictHostKeyChecking=accept-new" \
+            dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
+          scp -P "$SSH_PORT" -i "$KEY" plan.json \
+            "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/plan.json"
+          scp -P "$SSH_PORT" -i "$KEY" \
+            android/app/build/outputs/apk/debug/app-debug.apk \
+            "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/app-debug.apk"
+          echo "已部署到 $SSH_HOST:$DEPLOY_PATH"

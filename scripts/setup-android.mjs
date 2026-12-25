@@ -65,3 +65,14 @@ if (missing.length > 0) {
 } else {
   console.log('权限已齐备，跳过')
 }
+
+// 自建服务器没有域名和证书，计划源是 http://IP/plan.json，
+// Android 9+ 默认禁止明文 HTTP，这里放开（个人自用包，可接受）
+if (!manifest.includes('usesCleartextTraffic')) {
+  manifest = manifest.replace(
+    /<application\b/,
+    '<application\n        android:usesCleartextTraffic="true"',
+  )
+  writeFileSync(MANIFEST, manifest)
+  console.log('已允许明文 HTTP（自建服务器场景）')
+}
