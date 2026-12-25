@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { db, getActivePlan, getBlocksMap, getSettings } from '../../db'
 import type { Block, DayLog, Occurrence, Settings } from '../../types'
 import { addDaysStr, fmtClock, isoWeekday, todayStr, weekdayLabel } from '../../lib/time'
@@ -235,11 +235,11 @@ export function TodayPage({
         <Empty text={isToday ? '今天还没有安排，去「计划」导入一份吧' : '这天没有安排'} />
       )}
 
-      <div className="space-y-2">
-        {placed.map((occ) => (
-          <TaskRow key={occ.id} occ={occ} block={blockOf(occ)} onTap={() => openPanel(occ)} />
-        ))}
-      </div>
+      {placed.length > 0 && (
+        <Card className="mb-3 px-2 py-3">
+          <DayTimeline occs={placed} blocks={blocks} date={date} onTap={openPanel} />
+        </Card>
+      )}
 
       {unplaced.length > 0 && (
         <section className="mt-4">
@@ -380,6 +380,153 @@ export function TodayPage({
           </div>
         )}
       </Modal>
+    </div>
+  )
+}
+
+const PX_PER_MIN = 1.15
+
+const SCENE_BLOCK: Record<string, string> = {
+  work: 'border-indigo-300 bg-indigo-50 text-indigo-900',
+  family: 'border-rose-300 bg-rose-50 text-rose-900',
+  self: 'border-emerald-300 bg-emerald-50 text-emerald-900',
+  rest: 'border-neutral-300 bg-neutral-100 text-neutral-700',
+}
+
+/** 某时刻落在当天第几分钟 */
+const minOf = (iso?: string): number => {
+  if (!iso) return 0
+  const d = new Date(iso)
+  return d.getHours() * 60 + d.getMinutes()
+}
+
+/** 一天一条时间轴：块按真实时刻定位，当前时间一条红线，过去的块自动变淡 */
+function DayTimeline({
+  occs,
+  blocks,
+  date,
+  onTap,
+}: {
+  occs: Occurrence[]
+  blocks: Map<string, Block>
+  date: string
+  onTap: (occ: Occurrence) => void
+}) {
+  const nowRef = useRef<HTMLDivElement>(null)
+  const isToday = date === todayStr()
+  const nowDate = new Date()
+  const nowMin = nowDate.getHours() * 60 + nowDate.getMinutes()
+
+  const items = occs
+    .filter((o) => o.startAt)
+    .map((o) => {
+      const block = blocks.get(o.blockId)
+      const s = minOf(o.startAt)
+      const e = o.endAt ? minOf(o.endAt) : s + (block?.duration ?? 30)
+      return { occ: o, block, s, e: Math.max(e, s + 15) }
+    })
+    .sort((a, b) => a.s - b.s)
+
+  if (items.length === 0) return null
+
+  const first = items[0].s
+  const last = items[items.length - 1].e
+  const startMin = Math.max(0, Math.min(first, isToday ? nowMin : first) - 30)
+  const endMin = Math.min(1440, Math.max(last, isToday ? nowMin : last) + 30)
+
+  // 重叠任务并排，最多两列
+  const laneEnds: number[] = []
+  const laid = items.map((it) => {
+    let lane = laneEnds.findIndex((end) => end <= it.s)
+    if (lane === -1) {
+      laneEnds.push(it.e)
+      lane = laneEnds.length - 1
+    } else {
+      laneEnds[lane] = it.e
+    }
+    return { ...it, lane }
+  })
+  const laneCount = Math.min(Math.max(laneEnds.length, 1), 2)
+
+  const hours: number[] = []
+  for (let h = Math.ceil(startMin / 60); h * 60 <= endMin; h++) hours.push(h)
+
+  useEffect(() => {
+    if (!isToday || !nowRef.current) return
+    const top = nowRef.current.getBoundingClientRect().top + window.scrollY - 180
+    window.scrollTo({ top: Math.max(0, top) })
+    // 只在切到当天时滚一次
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [date])
+
+  return (
+    <div className="relative" style={{ height: (endMin - startMin) * PX_PER_MIN }}>
+      {hours.map((h) => {
+        const top = (h * 60 - startMin) * PX_PER_MIN
+        return (
+          <div key={h}>
+            <span
+              className="absolute left-0 -translate-y-1/2 text-[10px] tabular-nums text-neutral-400"
+              style={{ top }}
+            >
+              {String(h).padStart(2, '0')}:00
+            </span>
+            <div className="absolute left-9 right-0 border-t border-neutral-100" style={{ top }} />
+          </div>
+        )
+      })}
+
+      {isToday && nowMin >= startMin && nowMin <= endMin && (
+        <div
+          ref={nowRef}
+          className="absolute left-8 right-0 z-20 flex items-center"
+          style={{ top: (nowMin - startMin) * PX_PER_MIN }}
+        >
+          <span className="-ml-1 h-1.5 w-1.5 rounded-full bg-red-500" />
+          <div className="h-px flex-1 bg-red-500" />
+          <span className="ml-1 rounded bg-red-500 px-1 text-[9px] leading-3 text-white">
+            {fmtClock(nowDate.getTime())}
+          </span>
+        </div>
+      )}
+
+      <div className="absolute bottom-0 left-9 right-0 top-0">
+        {laid.map(({ occ, block, s, e, lane }) => {
+          if (!block) return null
+          const done = occ.status === 'done'
+          const past = isToday && e <= nowMin
+          const height = Math.max(18, (e - s) * PX_PER_MIN - 2)
+          const width = 100 / laneCount
+          return (
+            <button
+              key={occ.id}
+              onClick={() => onTap(occ)}
+              className={`absolute overflow-hidden rounded-md border px-1.5 py-0.5 text-left leading-tight ${
+                SCENE_BLOCK[block.scene] ?? SCENE_BLOCK.self
+              } ${done ? 'opacity-45' : past ? 'opacity-70' : ''}`}
+              style={{
+                top: (s - startMin) * PX_PER_MIN,
+                height,
+                left: `calc(${lane * width}% + 1px)`,
+                width: `calc(${width}% - 3px)`,
+              }}
+            >
+              <div className={`truncate text-[12px] font-medium ${done ? 'line-through' : ''}`}>
+                {block.title}
+              </div>
+              {height > 36 && (
+                <div className="truncate text-[10px] opacity-70">
+                  {`${fmtClock(new Date(occ.startAt!).getTime())}`}
+                  {occ.endAt ? `–${fmtClock(new Date(occ.endAt).getTime())}` : ''} · {block.duration}分
+                </div>
+              )}
+              {height > 56 && block.checklist[0] && (
+                <div className="mt-0.5 line-clamp-2 text-[10px] opacity-80">{block.checklist[0]}</div>
+              )}
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
