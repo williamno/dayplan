@@ -79,7 +79,7 @@ jobs:
       # 部署到自建服务器：网页版 + plan.json + APK 走同一目录，国内访问更快
       # 未配置 secrets 时自动跳过，不影响 GitHub 上的正常出包
       - name: Deploy to own server
-        if: github.ref == 'refs/heads/main' && secrets.SSH_HOST != ''
+        if: github.ref == 'refs/heads/main'
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
@@ -88,6 +88,7 @@ jobs:
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
         run: |
           set -euo pipefail
+          if [ -z "${SSH_HOST:-}" ]; then echo "未配置 SSH_HOST，跳过自有服务器部署"; exit 0; fi
           KEY="$HOME/.ssh/deploy_key"
           mkdir -p ~/.ssh
           printf '%s' "$SSH_KEY" > "$KEY"
