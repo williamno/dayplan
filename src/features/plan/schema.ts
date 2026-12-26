@@ -71,8 +71,8 @@ export function validatePlanJson(text: string): ValidateResult {
   }
 
   const days = metaRaw.days
-  if (!isInt(days) || days < 1 || days > 90) {
-    issues.push({ field: 'plan.days', message: 'plan.days 必须是 1–90 的整数', level: 'error' })
+  if (!isInt(days) || days < 1 || days > 366) {
+    issues.push({ field: 'plan.days', message: 'plan.days 必须是 1–366 的整数', level: 'error' })
   }
 
   const blocksRaw = root.blocks
