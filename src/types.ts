@@ -124,6 +124,8 @@ export interface Settings {
   planAutoUpdate: boolean
   lastPlanCheckAt: number
   lastPlanMessage: string
+  /** 进入密码的哈希；为空表示使用默认密码 */
+  passcodeHash: string
 }
 
 export interface ImportIssue {

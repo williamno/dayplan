@@ -5,6 +5,7 @@ import { PlanPage } from './pages/Plan'
 import { LogPage } from './pages/Log'
 import { SettingsPage } from './pages/Settings'
 import { Onboarding } from './pages/Onboarding'
+import { LockScreen } from './LockScreen'
 import { isNative } from '../features/notify/permission'
 import { isCloudConfigured } from '../lib/supabase'
 import { CloudGate } from './CloudGate'
@@ -12,6 +13,7 @@ import { attachCloudSyncListeners, attachCloudRealtime, refreshFromCloud } from 
 
 type Tab = 'today' | 'calendar' | 'plan' | 'log' | 'settings'
 const ONBOARD_KEY = 'dayplan.onboarded'
+const UNLOCK_KEY = 'dayplan.unlocked'
 
 function AppContent() {
   const [tab, setTab] = useState<Tab>('today')
@@ -22,6 +24,8 @@ function AppContent() {
   const [needOnboard, setNeedOnboard] = useState(
     () => isNative() && localStorage.getItem(ONBOARD_KEY) !== '1',
   )
+  // 冷启动要求输密码；同一次会话内切换页面不重复锁
+  const [locked, setLocked] = useState(() => sessionStorage.getItem(UNLOCK_KEY) !== '1')
 
   const bootstrap = async () => {
     const { ensureExpanded, expirePastOccurrences } = await import('../features/plan/expand')
@@ -96,6 +100,17 @@ function AppContent() {
   }, [])
 
   const onChanged = () => setRefreshKey((k) => k + 1)
+
+  if (locked) {
+    return (
+      <LockScreen
+        onUnlock={() => {
+          sessionStorage.setItem(UNLOCK_KEY, '1')
+          setLocked(false)
+        }}
+      />
+    )
+  }
 
   const tabs: { key: Tab; label: string }[] = [
     { key: 'today', label: '今日' },

@@ -14,6 +14,7 @@ import { exportAllData, importAllData } from '../../features/plan/importer'
 import { checkPlanSource } from '../../features/plan/autoUpdate'
 import { TimeWheel } from '../components/Wheel'
 import { downloadText } from '../../lib/download'
+import { DEFAULT_PASSCODE, hashPasscode } from '../../lib/passcode'
 import { todayStr } from '../../lib/time'
 import { Button, Card, Tag, Modal } from '../ui'
 
@@ -318,7 +319,86 @@ export function SettingsPage({ refreshKey, onChanged }: { refreshKey: number; on
         </div>
       </Section>
 
+      <Section title="应用密码">
+        <PasscodeEditor
+          onSave={async (hash) => {
+            await patch({ passcodeHash: hash })
+          }}
+          onToast={setToast}
+        />
+        <div className="mt-2 text-[11px] leading-5 text-neutral-400">
+          每次重新打开 App / 刷新网页都要输入。忘了密码只能清除应用数据，请记牢。
+        </div>
+      </Section>
+
       <div className="pb-6 pt-2 text-center text-[11px] text-neutral-400">日序 v0.1.0</div>
+    </div>
+  )
+}
+
+function PasscodeEditor({
+  onSave,
+  onToast,
+}: {
+  onSave: (hash: string) => void | Promise<void>
+  onToast: (msg: string) => void
+}) {
+  const [oldPin, setOldPin] = useState('')
+  const [newPin, setNewPin] = useState('')
+  const [msg, setMsg] = useState('')
+
+  const save = async () => {
+    const s = await getSettings()
+    const expect = s.passcodeHash || hashPasscode(DEFAULT_PASSCODE)
+    if (hashPasscode(oldPin) !== expect) {
+      setMsg('当前密码不对')
+      return
+    }
+    if (!/^\d{4,8}$/.test(newPin)) {
+      setMsg('新密码要 4–8 位数字')
+      return
+    }
+    await onSave(hashPasscode(newPin))
+    setOldPin('')
+    setNewPin('')
+    setMsg('已更新')
+    onToast('进入密码已更新')
+  }
+
+  return (
+    <div>
+      <Row label="当前密码">
+        <input
+          value={oldPin}
+          onChange={(e) => {
+            setMsg('')
+            setOldPin(e.target.value.replace(/\D/g, '').slice(0, 8))
+          }}
+          type="password"
+          inputMode="numeric"
+          placeholder="默认 788520"
+          className="w-28 rounded-lg border border-neutral-200 px-2 py-1 text-right text-[13px] outline-none focus:border-indigo-400"
+        />
+      </Row>
+      <Row label="新密码">
+        <input
+          value={newPin}
+          onChange={(e) => {
+            setMsg('')
+            setNewPin(e.target.value.replace(/\D/g, '').slice(0, 8))
+          }}
+          type="password"
+          inputMode="numeric"
+          placeholder="4–8 位数字"
+          className="w-28 rounded-lg border border-neutral-200 px-2 py-1 text-right text-[13px] outline-none focus:border-indigo-400"
+        />
+      </Row>
+      <div className="mt-2 flex items-center justify-between">
+        <span className={`text-[11px] ${msg === '已更新' ? 'text-emerald-600' : 'text-rose-600'}`}>{msg}</span>
+        <Button variant="primary" onClick={() => void save()}>
+          保存密码
+        </Button>
+      </div>
     </div>
   )
 }

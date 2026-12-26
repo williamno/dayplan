@@ -29,6 +29,7 @@ export const DEFAULT_SETTINGS: Settings = {
   planAutoUpdate: true,
   lastPlanCheckAt: 0,
   lastPlanMessage: '',
+  passcodeHash: '',
 }
 
 class DayPlanDB extends Dexie {
