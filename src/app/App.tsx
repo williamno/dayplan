@@ -106,7 +106,7 @@ function AppContent() {
   ]
 
   return (
-    <div className="min-h-screen bg-neutral-100 lg:flex">
+    <div className="min-h-screen bg-[var(--bg)] lg:flex">
       <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-60 lg:flex-col lg:border-r lg:border-neutral-200 lg:bg-white">
         <div className="border-b border-neutral-100 px-6 py-6">
           <div className="text-xl font-semibold tracking-tight text-neutral-900">日序 <span className="text-sm font-normal text-neutral-400">DayPlan</span></div>
@@ -169,14 +169,14 @@ function AppContent() {
         )}
         </main>
 
-        <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 backdrop-blur lg:hidden">
+        <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-white/95 backdrop-blur lg:hidden">
         <div className="flex">
           {tabs.map((t) => (
             <button
               key={t.key}
               onClick={() => setTab(t.key)}
-              className={`flex-1 py-3 text-[13px] ${
-                tab === t.key ? 'font-medium text-indigo-600' : 'text-neutral-500'
+              className={`flex-1 py-3 text-[12px] ${
+                tab === t.key ? 'font-semibold text-[var(--brand)]' : 'text-neutral-400'
               }`}
             >
               {t.label}

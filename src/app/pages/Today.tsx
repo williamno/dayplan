@@ -29,14 +29,14 @@ interface View {
   log?: DayLog
 }
 
-const SCENE_COLOR: Record<string, string> = {
+export const SCENE_COLOR: Record<string, string> = {
   work: 'bg-indigo-500',
   family: 'bg-rose-500',
   self: 'bg-emerald-500',
   rest: 'bg-neutral-400',
 }
 
-const SCENE_LABEL: Record<string, string> = {
+export const SCENE_LABEL: Record<string, string> = {
   work: '工作',
   family: '家庭',
   self: '自我',
@@ -389,7 +389,7 @@ export function TodayPage({
 
 const PX_PER_MIN = 1.15
 
-const SCENE_BLOCK: Record<string, string> = {
+export const SCENE_BLOCK: Record<string, string> = {
   work: 'border-indigo-300 bg-indigo-50 text-indigo-900',
   family: 'border-rose-300 bg-rose-50 text-rose-900',
   self: 'border-emerald-300 bg-emerald-50 text-emerald-900',
@@ -404,7 +404,7 @@ const minOf = (iso?: string): number => {
 }
 
 /** 一天一条时间轴：块按真实时刻定位，当前时间一条红线，过去的块自动变淡 */
-function DayTimeline({
+export function DayTimeline({
   occs,
   blocks,
   date,

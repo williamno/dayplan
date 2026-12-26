@@ -6,13 +6,65 @@ body,
   height: 100%;
 }
 
+:root {
+  --bg: #f4f4f6;
+  --card: #ffffff;
+  --line: #e8e8ee;
+  --line-soft: #f1f1f4;
+  --ink: #18181b;
+  --muted: #71717a;
+  --faint: #a1a1aa;
+  --brand: #4f46e5;
+  --brand-weak: #eef2ff;
+  --work: #6366f1;
+  --family: #f43f5e;
+  --self: #10b981;
+  --rest: #a1a1aa;
+}
+
 body {
   margin: 0;
-  background: #f4f4f6;
-  color: #171717;
+  background: var(--bg);
+  color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.seg {
+  display: flex;
+  gap: 2px;
+  background: #ececf0;
+  border-radius: 12px;
+  padding: 3px;
+}
+
+.seg > button {
+  flex: 1;
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1;
+  color: #52525b;
+  transition: background 0.15s, color 0.15s;
+}
+
+.seg > button[data-on='1'] {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07);
 }
 
 input,

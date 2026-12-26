@@ -1,17 +1,24 @@
 import { useEffect, useMemo, useState } from 'react'
 import { db, getActivePlan, getBlocksOfPlan } from '../../db'
 import type { Block, Occurrence, PlanMeta } from '../../types'
-import { addDaysStr, fmtClock, isoWeekday, todayStr, weekdayLabel } from '../../lib/time'
+import { addDaysStr, isoWeekday, todayStr, weekdayLabel } from '../../lib/time'
 import { planRange } from '../../features/plan/expand'
-import { Button, Card, Modal } from '../ui'
+import { Button, Card } from '../ui'
+import { DayTimeline, SCENE_COLOR, SCENE_LABEL } from './Today'
 
-interface DayCell {
-  date: string
-  total: number
-  done: number
-  expired: number
-  /** 还没有实例（超过展开窗口），只有计划 */
-  plannedOnly: boolean
+type Level = 'month' | 'week' | 'day'
+
+const PX = 0.85
+const DAY_FROM = 6 * 60
+const DAY_TO = 24 * 60
+const WEEK_CN = ['一', '二', '三', '四', '五', '六', '日']
+
+const mondayOf = (date: string) => addDaysStr(date, -(isoWeekday(date) - 1))
+const md = (date: string) => `${Number(date.slice(5, 7))}/${Number(date.slice(8))}`
+const minutesOf = (iso?: string) => {
+  if (!iso) return 0
+  const d = new Date(iso)
+  return d.getHours() * 60 + d.getMinutes()
 }
 
 export function CalendarPage({
@@ -23,9 +30,9 @@ export function CalendarPage({
 }) {
   const [plan, setPlan] = useState<PlanMeta | undefined>()
   const [blocks, setBlocks] = useState<Block[]>([])
-  const [month, setMonth] = useState(() => todayStr().slice(0, 7))
+  const [level, setLevel] = useState<Level>('month')
+  const [anchor, setAnchor] = useState(() => todayStr())
   const [occs, setOccs] = useState<Occurrence[]>([])
-  const [pick, setPick] = useState<string | null>(null)
 
   useEffect(() => {
     void (async () => {
@@ -35,18 +42,22 @@ export function CalendarPage({
     })()
   }, [refreshKey])
 
-  // 计划还没开始时，直接跳到计划首月，免得打开是一片空白
+  // 计划还没开始时直接停在首日，免得打开全是空白
   useEffect(() => {
-    const today = todayStr()
-    if (plan && plan.start > today) {
-      setMonth(plan.start.slice(0, 7))
-    }
+    const t = todayStr()
+    if (plan && plan.start > t) setAnchor(plan.start)
   }, [plan])
 
-  const [y, m] = month.split('-').map(Number)
-  const daysInMonth = new Date(y, m, 0).getDate()
-  const monthFirst = `${month}-01`
-  const monthLast = `${month}-${String(daysInMonth).padStart(2, '0')}`
+  const range = useMemo(() => {
+    if (level === 'day') return { from: anchor, to: anchor }
+    if (level === 'week') {
+      const mon = mondayOf(anchor)
+      return { from: mon, to: addDaysStr(mon, 6) }
+    }
+    const first = `${anchor.slice(0, 7)}-01`
+    const dim = new Date(Number(anchor.slice(0, 4)), Number(anchor.slice(5, 7)), 0).getDate()
+    return { from: first, to: `${anchor.slice(0, 7)}-${String(dim).padStart(2, '0')}` }
+  }, [level, anchor])
 
   useEffect(() => {
     void (async () => {
@@ -56,155 +67,168 @@ export function CalendarPage({
       }
       const list = await db.occurrences
         .where('date')
-        .between(monthFirst, monthLast, true, true)
+        .between(range.from, range.to, true, true)
         .and((o) => o.planId === plan.id)
         .toArray()
       setOccs(list)
     })()
-  }, [plan, monthFirst, monthLast])
+  }, [plan, range.from, range.to])
 
-  const cells = useMemo(() => {
-    const map = new Map<string, DayCell>()
+  const blockMap = useMemo(() => new Map(blocks.map((b) => [b.id, b])), [blocks])
+  const planEnd = plan ? addDaysStr(plan.start, plan.days - 1) : ''
+  const today = todayStr()
+
+  /** 每天：总条数、已完成、涉及场景（用于月历上的细条） */
+  const days = useMemo(() => {
+    const map = new Map<string, { total: number; done: number; scenes: string[] }>()
     if (!plan) return map
 
-    const planEnd = addDaysStr(plan.start, plan.days - 1)
-    const planned = planRange(blocks, monthFirst, daysInMonth)
-
-    for (const p of planned) {
+    const span =
+      level === 'week'
+        ? 7
+        : level === 'day'
+          ? 1
+          : new Date(Number(range.from.slice(0, 4)), Number(range.from.slice(5, 7)), 0).getDate()
+    for (const p of planRange(blocks, range.from, span)) {
       if (p.date < plan.start || p.date > planEnd) continue
-      const cell = map.get(p.date) ?? { date: p.date, total: 0, done: 0, expired: 0, plannedOnly: true }
-      cell.total += 1
-      map.set(p.date, cell)
+      const c = map.get(p.date) ?? { total: 0, done: 0, scenes: [] }
+      c.total += 1
+      if (c.scenes.length < 3 && !c.scenes.includes(p.block.scene)) c.scenes.push(p.block.scene)
+      map.set(p.date, c)
     }
 
     const seen = new Set<string>()
     for (const o of occs) {
       if (o.status === 'deferred') continue
-      const cell =
-        map.get(o.date) ?? { date: o.date, total: 0, done: 0, expired: 0, plannedOnly: false }
+      const c = map.get(o.date) ?? { total: 0, done: 0, scenes: [] }
       if (!seen.has(o.date)) {
-        cell.total = 0
+        c.total = 0
+        c.scenes = []
         seen.add(o.date)
       }
-      cell.plannedOnly = false
-      cell.total += 1
-      if (o.status === 'done') cell.done += 1
-      if (o.status === 'expired') cell.expired += 1
-      map.set(o.date, cell)
+      const b = blockMap.get(o.blockId)
+      if (b && c.scenes.length < 3 && !c.scenes.includes(b.scene)) c.scenes.push(b.scene)
+      c.total += 1
+      if (o.status === 'done') c.done += 1
+      map.set(o.date, c)
     }
-
     return map
-  }, [plan, blocks, occs, monthFirst, daysInMonth])
+  }, [plan, blocks, occs, range.from, planEnd, blockMap, level])
 
-  const monthTotal = Array.from(cells.values()).reduce((s, c) => s + c.total, 0)
-  const monthDone = Array.from(cells.values()).reduce((s, c) => s + c.done, 0)
-
-  const shiftMonth = (n: number) => {
-    const d = new Date(y, m - 1 + n, 1)
-    setMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`)
+  const shift = (n: number) => {
+    if (level === 'month') {
+      const d = new Date(Number(anchor.slice(0, 4)), Number(anchor.slice(5, 7)) - 1 + n, 1)
+      setAnchor(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`)
+    } else if (level === 'week') {
+      setAnchor(addDaysStr(anchor, n * 7))
+    } else {
+      setAnchor(addDaysStr(anchor, n))
+    }
   }
 
-  const leading = isoWeekday(monthFirst) - 1
-  const today = todayStr()
+  const title =
+    level === 'month'
+      ? `${anchor.slice(0, 4)} 年 ${Number(anchor.slice(5, 7))} 月`
+      : level === 'week'
+        ? `${md(range.from)} – ${md(range.to)}`
+        : `${Number(anchor.slice(5, 7))} 月 ${Number(anchor.slice(8))} 日 周${weekdayLabel(isoWeekday(anchor))}`
+
+  const monthDone = Array.from(days.values()).reduce((s, c) => s + c.done, 0)
+  const monthTotal = Array.from(days.values()).reduce((s, c) => s + c.total, 0)
 
   return (
-    <div className="px-4 pt-4">
-      <header className="safe-top mb-3 flex items-end justify-between">
-        <div>
-          <div className="text-[22px] font-semibold leading-none">{y} 年 {m} 月</div>
-          <div className="mt-1 text-[12px] text-neutral-500">
-            {plan ? `${plan.name} · 本月完成 ${monthDone}/${monthTotal}` : '还没有计划'}
+    <div className="px-3 pt-3 lg:px-6">
+      <header className="safe-top mb-3 flex items-start justify-between gap-2 px-1">
+        <div className="min-w-0">
+          <div className="num text-[22px] font-semibold leading-none tracking-tight">{title}</div>
+          <div className="mt-1.5 truncate text-[11px] text-[var(--muted)]">
+            {plan
+              ? level === 'month'
+                ? `${plan.name} · 本月 ${monthDone}/${monthTotal}`
+                : level === 'week'
+                  ? `本周 ${Array.from(days.values())
+                      .filter((c) => c.done > 0 || c.total > 0)
+                      .reduce((s, c) => s + c.done, 0)} 条已完成`
+                  : '点任意任务跳去今日页操作'
+              : '还没有计划'}
           </div>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <button
-            className="rounded-lg border border-neutral-200 bg-white px-2 py-1.5 text-[12px] text-neutral-500"
-            onClick={() => shiftMonth(-1)}
+            className="h-8 w-8 rounded-full border border-[var(--line)] bg-white text-[13px] text-neutral-500"
+            onClick={() => shift(-1)}
           >
-            上月
+            ‹
           </button>
           <button
-            className="rounded-lg border border-neutral-200 bg-white px-2 py-1.5 text-[12px] text-neutral-500"
-            onClick={() => setMonth(today.slice(0, 7))}
+            className="h-8 rounded-full border border-[var(--line)] bg-white px-2.5 text-[12px] text-neutral-600"
+            onClick={() => setAnchor(today)}
           >
             今天
           </button>
           <button
-            className="rounded-lg border border-neutral-200 bg-white px-2 py-1.5 text-[12px] text-neutral-500"
-            onClick={() => shiftMonth(1)}
+            className="h-8 w-8 rounded-full border border-[var(--line)] bg-white text-[13px] text-neutral-500"
+            onClick={() => shift(1)}
           >
-            下月
+            ›
           </button>
         </div>
       </header>
 
-      <Card className="mb-3 p-2">
-        <div className="mb-1 grid grid-cols-7">
-          {['一', '二', '三', '四', '五', '六', '日'].map((w) => (
-            <div key={w} className="py-1 text-center text-[11px] text-neutral-400">
-              {w}
-            </div>
+      <div className="mb-3 px-1">
+        <div className="seg">
+          {(
+            [
+              ['month', '月'],
+              ['week', '周'],
+              ['day', '日'],
+            ] as [Level, string][]
+          ).map(([k, label]) => (
+            <button key={k} data-on={level === k ? '1' : '0'} onClick={() => setLevel(k)}>
+              {label}
+            </button>
           ))}
         </div>
-
-        <div className="grid grid-cols-7 gap-1">
-          {Array.from({ length: leading }, (_, i) => (
-            <div key={`pad-${i}`} />
-          ))}
-          {Array.from({ length: daysInMonth }, (_, i) => {
-            const date = `${month}-${String(i + 1).padStart(2, '0')}`
-            const cell = cells.get(date)
-            const isToday = date === today
-            const total = cell?.total ?? 0
-            const done = cell?.done ?? 0
-            const allDone = total > 0 && done === total
-            const partial = done > 0 && done < total
-            const missed = total > 0 && done === 0 && date < today
-
-            const skin = allDone
-              ? 'bg-indigo-600 text-white border-indigo-600'
-              : partial
-                ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
-                : missed
-                  ? 'bg-amber-50 text-amber-700 border-amber-200'
-                  : total > 0
-                    ? 'bg-white text-neutral-700 border-neutral-200'
-                    : 'bg-white text-neutral-300 border-transparent'
-
-            return (
-              <button
-                key={date}
-                onClick={() => setPick(date)}
-                className={`flex h-[46px] flex-col items-center justify-center rounded-lg border ${skin} ${
-                  isToday ? 'ring-2 ring-indigo-400 ring-offset-1' : ''
-                }`}
-              >
-                <span className="text-[13px] leading-none tabular-nums">{i + 1}</span>
-                {total > 0 && (
-                  <span className="mt-1 text-[9px] leading-none tabular-nums opacity-70">
-                    {done}/{total}
-                  </span>
-                )}
-              </button>
-            )
-          })}
-        </div>
-      </Card>
-
-      <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[11px] text-neutral-400">
-        <Legend cls="bg-indigo-600" text="全部完成" />
-        <Legend cls="bg-indigo-200" text="部分完成" />
-        <Legend cls="bg-amber-300" text="整天没完成" />
-        <Legend cls="bg-white border border-neutral-300" text="有安排" />
       </div>
 
-      <Modal
-        open={!!pick}
-        title={pick ? `${Number(pick.slice(5, 7))} 月 ${Number(pick.slice(8))} 日 周${weekdayLabel(isoWeekday(pick))}` : ''}
-        onClose={() => setPick(null)}
-      >
-        {pick && <DayDetail plan={plan} blocks={blocks} date={pick} onOpenDay={onOpenDay} />}
-      </Modal>
+      {level === 'month' && (
+        <MonthView
+          range={range}
+          days={days}
+          today={today}
+          onPick={(d) => {
+            setAnchor(d)
+            setLevel('week')
+          }}
+        />
+      )}
+
+      {level === 'week' && (
+        <WeekView
+          from={range.from}
+          anchor={anchor}
+          occs={occs}
+          blockMap={blockMap}
+          today={today}
+          onPickDay={(d) => {
+            setAnchor(d)
+            setLevel('day')
+          }}
+        />
+      )}
+
+      {level === 'day' && (
+        <DayView date={anchor} occs={occs} blockMap={blockMap} onOpenDay={onOpenDay} />
+      )}
+
+      {level === 'month' && (
+        <div className="mb-4 mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[10px] text-[var(--faint)]">
+          <Legend cls="bg-[var(--work)]" text="工作" />
+          <Legend cls="bg-[var(--family)]" text="家庭" />
+          <Legend cls="bg-[var(--self)]" text="自我" />
+          <Legend cls="bg-[var(--rest)]" text="休息" />
+        </div>
+      )}
     </div>
   )
 }
@@ -212,112 +236,267 @@ export function CalendarPage({
 function Legend({ cls, text }: { cls: string; text: string }) {
   return (
     <span className="inline-flex items-center gap-1">
-      <span className={`h-2 w-2 rounded-sm ${cls}`} />
+      <span className={`h-[3px] w-4 rounded-full ${cls}`} />
       {text}
     </span>
   )
 }
 
-function DayDetail({
-  plan,
-  blocks,
-  date,
-  onOpenDay,
+function MonthView({
+  range,
+  days,
+  today,
+  onPick,
 }: {
-  plan?: PlanMeta
-  blocks: Block[]
-  date: string
-  onOpenDay: (date: string) => void
+  range: { from: string; to: string }
+  days: Map<string, { total: number; done: number; scenes: string[] }>
+  today: string
+  onPick: (date: string) => void
 }) {
-  const [occs, setOccs] = useState<Occurrence[] | null>(null)
-
-  useEffect(() => {
-    void (async () => {
-      if (!plan) {
-        setOccs([])
-        return
-      }
-      const list = await db.occurrences
-        .where('date')
-        .equals(date)
-        .and((o) => o.planId === plan.id)
-        .toArray()
-      setOccs(list)
-    })()
-  }, [plan, date])
-
-  if (!occs) return <div className="py-6 text-center text-[12px] text-neutral-400">载入中…</div>
-
-  const blockMap = new Map(blocks.map((b) => [b.id, b]))
-  const rows = occs
-    .filter((o) => o.status !== 'deferred')
-    .sort((a, b) => timeOf(a).localeCompare(timeOf(b)))
-
-  const plannedOnly =
-    rows.length === 0
-      ? blocks
-          .filter((b) =>
-            b.taskType === 'dated' ? b.date === date : (b.weekdays ?? []).includes(isoWeekday(date)),
-          )
-          .sort((a, b) =>
-            (a.start ?? a.window?.from ?? '99:99').localeCompare(b.start ?? b.window?.from ?? '99:99'),
-          )
-      : []
-
-  const nothing = rows.length === 0 && plannedOnly.length === 0
+  const month = range.from.slice(0, 7)
+  const dim = Number(range.to.slice(8))
+  const leading = isoWeekday(range.from) - 1
 
   return (
-    <div className="space-y-2">
-      {nothing && <div className="py-6 text-center text-[13px] text-neutral-400">这一天没有安排</div>}
+    <Card className="p-2">
+      <div className="mb-1 grid grid-cols-7">
+        {WEEK_CN.map((w) => (
+          <div key={w} className="py-1 text-center text-[10px] text-[var(--faint)]">
+            {w}
+          </div>
+        ))}
+      </div>
 
-      {rows.map((o) => {
-        const b = blockMap.get(o.blockId)
-        if (!b) return null
-        return (
-          <div key={o.id} className="rounded-lg border border-neutral-200 p-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <div className="text-[14px] text-neutral-900">{b.title}</div>
-                <div className="mt-0.5 text-[11px] text-neutral-500">{timeOf(o)} · {b.duration} 分钟</div>
+      <div className="grid grid-cols-7 gap-y-1">
+        {Array.from({ length: leading }, (_, i) => (
+          <div key={`pad-${i}`} />
+        ))}
+        {Array.from({ length: dim }, (_, i) => {
+          const date = `${month}-${String(i + 1).padStart(2, '0')}`
+          const cell = days.get(date)
+          const total = cell?.total ?? 0
+          const done = cell?.done ?? 0
+          const isToday = date === today
+          const allDone = total > 0 && done === total
+
+          return (
+            <button
+              key={date}
+              onClick={() => onPick(date)}
+              className="group flex h-[58px] flex-col items-center rounded-[10px] pt-1.5 transition active:bg-[var(--line-soft)]"
+            >
+              <span
+                className={`num flex h-[22px] w-[22px] items-center justify-center rounded-full text-[12px] leading-none ${
+                  isToday
+                    ? 'bg-[var(--brand)] font-semibold text-white'
+                    : total > 0
+                      ? 'text-neutral-900'
+                      : 'text-neutral-300'
+                }`}
+              >
+                {i + 1}
+              </span>
+              <span className="mt-1 flex w-full flex-col items-center gap-[2px] px-1.5">
+                {(cell?.scenes ?? []).slice(0, 3).map((s, k) => (
+                  <span key={k} className={`h-[3px] w-full rounded-full ${SCENE_COLOR[s]}`} />
+                ))}
+              </span>
+              {total > 0 && (
+                <span
+                  className={`num mt-auto pb-1 text-[9px] leading-none ${
+                    allDone ? 'text-[var(--brand)]' : 'text-[var(--faint)]'
+                  }`}
+                >
+                  {done}/{total}
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </div>
+    </Card>
+  )
+}
+
+function WeekView({
+  from,
+  anchor,
+  occs,
+  blockMap,
+  today,
+  onPickDay,
+}: {
+  from: string
+  anchor: string
+  occs: Occurrence[]
+  blockMap: Map<string, Block>
+  today: string
+  onPickDay: (date: string) => void
+}) {
+  const dates = Array.from({ length: 7 }, (_, i) => addDaysStr(from, i))
+  const height = (DAY_TO - DAY_FROM) * PX
+  const hours: number[] = []
+  for (let h = DAY_FROM / 60; h <= DAY_TO / 60; h += 2) hours.push(h)
+
+  const items = useMemo(() => {
+    const map = new Map<string, { top: number; h: number; scene: string; done: boolean }[]>()
+    for (const o of occs) {
+      if (o.status === 'deferred') continue
+      const block = blockMap.get(o.blockId)
+      const s = o.startAt ? minutesOf(o.startAt) : onClock(block?.start)
+      if (s === null) continue
+      const e = o.endAt ? minutesOf(o.endAt) : s + (block?.duration ?? 30)
+      const top = Math.max(0, (s - DAY_FROM) * PX)
+      const h = Math.max(9, (Math.max(e, s + 15) - Math.max(s, DAY_FROM)) * PX)
+      const arr = map.get(o.date) ?? []
+      arr.push({ top, h, scene: block?.scene ?? 'rest', done: o.status === 'done' })
+      map.set(o.date, arr)
+    }
+    return map
+  }, [occs, blockMap])
+
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex border-b border-[var(--line-soft)]">
+        <div className="w-[30px] shrink-0" />
+        {dates.map((d) => {
+          const isToday = d === today
+          const isOn = d === anchor
+          return (
+            <button
+              key={d}
+              onClick={() => onPickDay(d)}
+              className="flex flex-1 flex-col items-center py-2"
+            >
+              <span className="text-[10px] text-[var(--faint)]">{WEEK_CN[isoWeekday(d) - 1]}</span>
+              <span
+                className={`num mt-0.5 flex h-[20px] w-[20px] items-center justify-center rounded-full text-[12px] ${
+                  isToday
+                    ? 'bg-[var(--brand)] font-semibold text-white'
+                    : isOn
+                      ? 'bg-[var(--brand-weak)] font-semibold text-[var(--brand)]'
+                      : 'text-neutral-700'
+                }`}
+              >
+                {Number(d.slice(8))}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="relative overflow-y-auto" style={{ maxHeight: '58vh' }}>
+        <div className="relative flex" style={{ height }}>
+          <div className="relative w-[30px] shrink-0">
+            {hours.map((h) => (
+              <div
+                key={h}
+                className="num absolute right-1 text-[9px] leading-none text-[var(--faint)]"
+                style={{ top: (h * 60 - DAY_FROM) * PX - 4 }}
+              >
+                {h}:00
               </div>
-              <StatusTag status={o.status} />
+            ))}
+          </div>
+
+          {dates.map((d) => (
+            <div
+              key={d}
+              onClick={() => onPickDay(d)}
+              className={`relative flex-1 border-l border-[var(--line-soft)] ${
+                d === today ? 'bg-[#fafaff]' : ''
+              }`}
+            >
+              {hours.map((h) => (
+                <div
+                  key={h}
+                  className="absolute inset-x-0 border-t border-dashed border-[var(--line-soft)]"
+                  style={{ top: (h * 60 - DAY_FROM) * PX }}
+                />
+              ))}
+              {(items.get(d) ?? []).map((it, i) => (
+                <div
+                  key={i}
+                  className={`absolute inset-x-[1.5px] rounded-[3px] ${
+                    it.done ? 'opacity-40' : 'opacity-90'
+                  } ${SCENE_BG[it.scene] ?? SCENE_BG.rest}`}
+                  style={{ top: it.top, height: it.h }}
+                />
+              ))}
             </div>
-            {b.checklist[0] && (
-              <div className="mt-1.5 text-[11px] text-neutral-500">{b.checklist[0]}</div>
-            )}
-          </div>
-        )
-      })}
-
-      {plannedOnly.map((b) => (
-        <div key={b.pk} className="rounded-lg border border-dashed border-neutral-200 p-2.5">
-          <div className="text-[14px] text-neutral-700">{b.title}</div>
-          <div className="mt-0.5 text-[11px] text-neutral-400">
-            {b.mode === 'fixed' ? `${b.start} 起` : `窗口 ${b.window?.from}–${b.window?.to}`} · {b.duration} 分钟
-          </div>
-          {b.checklist[0] && <div className="mt-1.5 text-[11px] text-neutral-500">{b.checklist[0]}</div>}
+          ))}
         </div>
-      ))}
+      </div>
+    </Card>
+  )
+}
 
-      <Button
-        variant="primary"
-        className="w-full"
-        onClick={() => {
-          onOpenDay(date)
-        }}
-      >
-        在今日页打开这天
+function DayView({
+  date,
+  occs,
+  blockMap,
+  onOpenDay,
+}: {
+  date: string
+  occs: Occurrence[]
+  blockMap: Map<string, Block>
+  onOpenDay: (date: string) => void
+}) {
+  const list = occs.filter((o) => o.status !== 'deferred')
+
+  return (
+    <div className="space-y-3">
+      {list.length === 0 ? (
+        <Card className="py-12 text-center text-[13px] text-[var(--faint)]">这天没有安排</Card>
+      ) : (
+        <>
+          <DayTimeline occs={list} blocks={blockMap} date={date} onTap={() => onOpenDay(date)} />
+          <Card className="divide-y divide-[var(--line-soft)]">
+            {list.map((o) => {
+              const b = blockMap.get(o.blockId)
+              if (!b) return null
+              return (
+                <button
+                  key={o.id}
+                  onClick={() => onOpenDay(date)}
+                  className="flex w-full items-center gap-3 px-3 py-2.5 text-left active:bg-[var(--line-soft)]"
+                >
+                  <span className={`h-8 w-[3px] shrink-0 rounded-full ${SCENE_COLOR[b.scene]}`} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[14px] text-neutral-900">{b.title}</span>
+                    <span className="num mt-0.5 block text-[11px] text-[var(--muted)]">
+                      {o.startAt
+                        ? `${new Date(o.startAt).getHours()}:${String(new Date(o.startAt).getMinutes()).padStart(2, '0')}`
+                        : `${o.windowFrom ?? ''}–${o.windowTo ?? ''}`}{' '}
+                      · {b.duration} 分钟 · {SCENE_LABEL[b.scene] ?? ''}
+                    </span>
+                  </span>
+                  <StatusTag status={o.status} />
+                </button>
+              )
+            })}
+          </Card>
+        </>
+      )}
+      <Button variant="primary" className="w-full" onClick={() => onOpenDay(date)}>
+        去今日页操作这天
       </Button>
     </div>
   )
 }
 
-function timeOf(o: Occurrence): string {
-  if (o.startAt) {
-    return `${fmtClock(new Date(o.startAt).getTime())}–${o.endAt ? fmtClock(new Date(o.endAt).getTime()) : ''}`
-  }
-  if (o.windowFrom) return `${o.windowFrom}–${o.windowTo}`
-  return '待安排'
+const SCENE_BG: Record<string, string> = {
+  work: 'bg-indigo-400',
+  family: 'bg-rose-400',
+  self: 'bg-emerald-400',
+  rest: 'bg-neutral-300',
+}
+
+function onClock(start?: string): number | null {
+  if (!start) return null
+  const [h, m] = start.split(':').map(Number)
+  if (Number.isNaN(h)) return null
+  return h * 60 + (m || 0)
 }
 
 function StatusTag({ status }: { status: Occurrence['status'] }) {
@@ -325,9 +504,9 @@ function StatusTag({ status }: { status: Occurrence['status'] }) {
     status === 'done' ? '已完成' : status === 'skipped' ? '已跳过' : status === 'expired' ? '已过期' : '待办'
   const cls =
     status === 'done'
-      ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+      ? 'bg-[var(--brand-weak)] text-[var(--brand)]'
       : status === 'pending'
-        ? 'bg-white text-neutral-500 border-neutral-200'
-        : 'bg-neutral-100 text-neutral-500 border-neutral-200'
-  return <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[11px] ${cls}`}>{text}</span>
+        ? 'bg-white text-neutral-500 border border-[var(--line)]'
+        : 'bg-neutral-100 text-neutral-500'
+  return <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] leading-none ${cls}`}>{text}</span>
 }

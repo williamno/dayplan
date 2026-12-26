@@ -14,10 +14,10 @@ export function Button({
   className?: string
 }) {
   const base =
-    'inline-flex items-center justify-center rounded-lg px-3 py-2 text-[13px] leading-none transition active:scale-[0.98] disabled:opacity-40'
+    'inline-flex items-center justify-center rounded-xl px-3 py-2 text-[13px] leading-none transition active:scale-[0.98] disabled:opacity-40'
   const styles = {
-    default: 'bg-white text-neutral-800 border border-neutral-200',
-    primary: 'bg-indigo-600 text-white',
+    default: 'bg-white text-neutral-800 border border-[var(--line)]',
+    primary: 'bg-[var(--brand)] text-white shadow-[0_1px_2px_rgba(79,70,229,0.25)]',
     ghost: 'bg-transparent text-neutral-500',
     danger: 'bg-white text-red-600 border border-red-200',
   }
@@ -29,9 +29,7 @@ export function Button({
 }
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={`rounded-xl border border-neutral-200 bg-white ${className}`}>{children}</div>
-  )
+  return <div className={`card ${className}`}>{children}</div>
 }
 
 export function Modal({
@@ -49,7 +47,7 @@ export function Modal({
   return (
     <div className="fixed inset-0 z-50 flex items-end bg-black/30" onClick={onClose}>
       <div
-        className="max-h-[85vh] w-full overflow-y-auto rounded-t-2xl bg-white p-4 pb-8"
+        className="max-h-[85vh] w-full overflow-y-auto rounded-t-3xl bg-white p-4 pb-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between">
