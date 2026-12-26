@@ -245,7 +245,7 @@ export function SettingsPage({ refreshKey, onChanged }: { refreshKey: number; on
         </div>
         <input
           className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-[12px]"
-          placeholder="https://raw.githubusercontent.com/用户名/仓库/main/plan.json"
+          placeholder="http://110.42.136.151:8081/plan.json"
           value={sourceDraft}
           onChange={(e) => setSourceDraft(e.target.value)}
           onBlur={() => void patch({ planSourceUrl: sourceDraft.trim() })}

@@ -25,7 +25,7 @@ export const DEFAULT_SETTINGS: Settings = {
   recommendationPausedUntil: 0,
   remindBeforeWindowEnd: false,
   lastBackupAt: 0,
-  planSourceUrl: 'https://raw.githubusercontent.com/williamno/dayplan/main/plan.json',
+  planSourceUrl: 'http://110.42.136.151:8081/plan.json',
   planAutoUpdate: true,
   lastPlanCheckAt: 0,
   lastPlanMessage: '',
