@@ -4,8 +4,9 @@ let client: SupabaseClient | null | undefined
 
 export function getSupabase(): SupabaseClient | null {
   if (client !== undefined) return client
-  const url = (import.meta.env.VITE_SUPABASE_URL || 'https://czfzvobtojmxjfioszze.supabase.co').trim()
-  const key = (import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_zZDGqc-xrDcCqbjQH_6YOA_1bAKUnLP').trim()
+  // 云同步是可选能力：只有显式配置了环境变量才启用，否则完全走本地存储。
+  const url = (import.meta.env.VITE_SUPABASE_URL || '').trim()
+  const key = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim()
   if (!url || !key) {
     client = null
     return client
@@ -21,5 +22,8 @@ export function getSupabase(): SupabaseClient | null {
 }
 
 export function isCloudConfigured(): boolean {
-  return Boolean((import.meta.env.VITE_SUPABASE_URL || 'https://czfzvobtojmxjfioszze.supabase.co') && (import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_zZDGqc-xrDcCqbjQH_6YOA_1bAKUnLP'))
+  return Boolean(
+    (import.meta.env.VITE_SUPABASE_URL || '').trim() &&
+      (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim(),
+  )
 }

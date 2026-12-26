@@ -1,10 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { db, getActivePlan } from '../../db'
-import type { Block, PlanMeta } from '../../types'
 import { describeParsed, parseQuickAdd, shortDate } from '../../lib/nlp'
 import { addDaysStr, todayStr } from '../../lib/time'
-import { ensureExpanded, makeOccurrence } from '../../features/plan/expand'
-import { syncNotifications } from '../../features/notify/scheduler'
+import { createManualOccurrence } from '../../features/plan/quickCreate'
 import { DurationWheel, TimeWheel } from './Wheel'
 import { Button, Modal } from '../ui'
 
@@ -34,46 +31,7 @@ export function QuickAdd({
   }, [open])
 
   const submit = async () => {
-    let plan: PlanMeta | undefined = (await getActivePlan()) as PlanMeta | undefined
-    if (!plan) {
-      const now = Date.now()
-      plan = {
-        id: `plan_${now}`,
-        name: '我的计划',
-        version: 1,
-        start: todayStr(),
-        days: 90,
-        importedAt: now,
-        rawJson: '',
-        archived: 0,
-      }
-      await db.plans.put(plan)
-    }
-
-    const id = `quick_${Date.now()}`
-    const block: Block = {
-      pk: `${plan.id}::${id}`,
-      planId: plan.id,
-      id,
-      taskType: 'dated',
-      mode: 'fixed',
-      title: parsed.title,
-      scene: 'self',
-      protection: 'normal',
-      date,
-      start,
-      duration,
-      timesPerDay: 1,
-      priority: 3,
-      remind: { before: 5, atStart: true, snooze: 10 },
-      checklist: [],
-    }
-    await db.blocks.put(block)
-    // QuickAdd is a real calendar event, not constrained by the imported 90-day plan window.
-    const occurrence = makeOccurrence(plan, block, date, 1)
-    await db.occurrences.put({ ...occurrence, source: 'manual', manualOverride: true })
-    await ensureExpanded()
-    await syncNotifications()
+    await createManualOccurrence({ title: parsed.title, date, start, duration })
     onAdded()
     onClose()
   }

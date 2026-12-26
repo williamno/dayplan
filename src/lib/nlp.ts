@@ -64,13 +64,44 @@ const pad = (n: number) => String(n).padStart(2, '0')
  * 设计原则：宁可给出可预期的兜底，也不报错——用户看到预览可以再调。
  */
 export function parseQuickAdd(input: string, now = new Date()): QuickParsed {
-  let rest = ` ${input.trim()} `
+  // 先把「今晚/明早」这类口语说法展开，后面的规则就只需处理标准说法
+  const normalized = input
+    .trim()
+    .replace(/今晚/g, '今天晚上')
+    .replace(/明晚/g, '明天晚上')
+    .replace(/今早|今晨/g, '今天早上')
+    .replace(/明早|明晨/g, '明天早上')
+    .replace(/今儿/g, '今天')
+    .replace(/明儿/g, '明天')
+  let rest = ` ${normalized} `
   const notes: string[] = []
 
   const take = (re: RegExp): RegExpExecArray | null => {
     const m = re.exec(rest)
     if (m) rest = rest.replace(re, ' ')
     return m
+  }
+
+  // ---- 相对时间：半小时后 / 一个半小时后 / 20分钟后 ----
+  let offsetAt: Date | null = null
+  const offHalf = take(/((\d+|[一二两三四五六七八九十]+)\s*个?)?\s*半\s*个?\s*(?:小时|钟头)\s*(?:之)?后/)
+  if (offHalf) {
+    const base = offHalf[2]
+      ? /^\d/.test(offHalf[2])
+        ? Number(offHalf[2])
+        : (cnToNumber(offHalf[2].replace(/\s/g, '')) ?? 0)
+      : 0
+    offsetAt = new Date(now.getTime() + (base * 60 + 30) * 60000)
+  }
+  const off = offHalf
+    ? null
+    : take(/(\d+|[一二两三四五六七八九十]+)\s*个?\s*(小时|分钟|分)\s*(?:之)?后/)
+  if (off) {
+    const n = /^\d/.test(off[1]) ? Number(off[1]) : cnToNumber(off[1])
+    if (n !== null && n !== undefined) {
+      const mins = off[2].startsWith('小时') ? Math.round(n * 60) : Math.round(n)
+      offsetAt = new Date(now.getTime() + mins * 60000)
+    }
   }
 
   // ---- 时长 ----
@@ -178,6 +209,12 @@ export function parseQuickAdd(input: string, now = new Date()): QuickParsed {
   }
 
   let note = ''
+  if (!hasTime && offsetAt) {
+    hour = offsetAt.getHours()
+    minute = offsetAt.getMinutes()
+    hasTime = true
+  }
+
   if (!hasTime) {
     const next = new Date(now.getTime() + 60 * 60000)
     hour = next.getHours()
@@ -186,7 +223,10 @@ export function parseQuickAdd(input: string, now = new Date()): QuickParsed {
   }
 
   let finalDate = date ?? today
-  if (!date) {
+  if (!date && offsetAt) {
+    finalDate = `${offsetAt.getFullYear()}-${pad(offsetAt.getMonth() + 1)}-${pad(offsetAt.getDate())}`
+  }
+  if (!date && !offsetAt) {
     // 没写日期但时刻已过，就落到明天
     const candidate = at(finalDate, `${pad(hour ?? 0)}:${pad(minute)}`)
     if (candidate.getTime() < now.getTime() - 60 * 1000) {
@@ -207,6 +247,7 @@ export function parseQuickAdd(input: string, now = new Date()): QuickParsed {
     .replace(filler, '')
     .replace(/\s+/g, ' ')
     .trim()
+    .replace(/^(和|跟|与|同)\s*/, '')
     .slice(0, 16)
 
   if (!title) title = '临时事项'

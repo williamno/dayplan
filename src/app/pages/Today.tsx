@@ -16,6 +16,7 @@ import {
 } from '../actions'
 import { Button, Card, Empty, Modal, Tag } from '../ui'
 import { QuickAdd } from '../components/QuickAdd'
+import { InlineAdd } from '../components/InlineAdd'
 import { DurationWheel, TimeWheel } from '../components/Wheel'
 
 interface View {
@@ -170,6 +171,8 @@ export function TodayPage({
           </button>
         </div>
       </header>
+
+      <InlineAdd onAdded={refresh} onJump={setDate} />
 
       <Card className="mb-3 p-3">
         <div className="mb-2 flex items-baseline justify-between">
