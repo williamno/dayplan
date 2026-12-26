@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { getSettings } from '../../db'
-import { DEFAULT_PASSCODE, hashPasscode } from '../../lib/passcode'
+import { getSettings } from '../db'
+import { DEFAULT_PASSCODE, hashPasscode } from '../lib/passcode'
 
 /** 冷启动时的进入密码页。密码存在本地设置里，默认 788520。 */
 export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
