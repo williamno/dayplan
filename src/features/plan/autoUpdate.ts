@@ -11,17 +11,29 @@ export interface UpdateResult {
  * 从计划源（GitHub raw / Gist / 任意静态 JSON）拉取最新计划。
  * 只有当远端 version 大于本地时才合并，避免把本地手改的内容冲掉。
  */
-export async function checkPlanSource(): Promise<UpdateResult> {
-  const settings = await getSettings()
+const FALLBACK_SOURCE = 'https://raw.githubusercontent.com/williamno/dayplan/main/plan.json'
+
+export async function checkPlanSource(): Promise<UpdateResult> {  const settings = await getSettings()
   const url = settings.planSourceUrl?.trim()
   if (!url) return { status: 'no-source', message: '还没设置计划源地址' }
 
   const withBust = `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`
 
-  try {
-    const res = await fetch(withBust, { cache: 'no-store' })
+  const read = async (u: string) => {
+    const res = await fetch(u, { cache: 'no-store' })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const text = await res.text()
+    return res.text()
+  }
+
+  try {
+    // 自建服务器不可达时，自动退回 GitHub raw，保证计划永远拉得到
+    let text: string
+    try {
+      text = await read(withBust)
+    } catch (e) {
+      if (url === FALLBACK_SOURCE) throw e
+      text = await read(`${FALLBACK_SOURCE}?t=${Date.now()}`)
+    }
 
     const { plan, issues } = validatePlanJson(text)
     if (!plan) {
