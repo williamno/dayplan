@@ -1,6 +1,14 @@
-import { getActivePlan, getSettings, saveSettings } from '../../db'
+import { getActivePlan, getBlocksOfPlan, getSettings, saveSettings } from '../../db'
 import { validatePlanJson } from './schema'
 import { commitImport, previewImport } from './importer'
+
+/** 计划内容指纹：版本号相同但内容变了（常见于重复导入/手工改 JSON）也能识别出来 */
+function fingerprint(items: { title: string; date?: string; start?: string; duration?: number }[]) {
+  return items
+    .map((b) => `${b.title}|${b.date ?? ''}|${b.start ?? ''}|${b.duration ?? ''}`)
+    .sort()
+    .join('~')
+}
 
 export interface UpdateResult {
   status: 'no-source' | 'up-to-date' | 'updated' | 'error'
@@ -45,8 +53,13 @@ export async function checkPlanSource(): Promise<UpdateResult> {  const settings
     // 同名视为同一份计划的迭代，走合并；换了名字说明是另一份计划，整份启用
     const samePlan = !!active && active.name === plan.meta.name
     if (active && samePlan && plan.meta.version <= active.version) {
-      await saveSettings({ lastPlanCheckAt: Date.now(), lastPlanMessage: `已是最新 v${active.version}` })
-      return { status: 'up-to-date', message: `已是最新 v${active.version}` }
+      // 版本号没涨时，再比一次内容：内容一致才算真的最新
+      const localBlocks = await getBlocksOfPlan(active.id)
+      const same = fingerprint(localBlocks) === fingerprint(plan.blocks ?? [])
+      if (same) {
+        await saveSettings({ lastPlanCheckAt: Date.now(), lastPlanMessage: `已是最新 v${active.version}` })
+        return { status: 'up-to-date', message: `已是最新 v${active.version}` }
+      }
     }
 
     const preview = await previewImport(text, samePlan ? 'merge' : 'new')
